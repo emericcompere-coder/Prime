@@ -124,12 +124,6 @@
   .lastc{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--mist)}
   .tab[data-b="c4"].on{background:var(--ice);border-color:var(--ice)}
   .tab[data-b="c5"].on{background:var(--snow);border-color:var(--snow)}
-  .modetoggle{display:flex;gap:8px;margin:20px 0 4px}
-  .modebtn{flex:1;font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--mist);background:var(--granite2);border:1px solid var(--faint);border-radius:10px;padding:11px 14px;cursor:pointer;transition:.18s}
-  .modebtn:hover{color:var(--snow)}
-  .modebtn.on{color:var(--granite);background:var(--ice);border-color:var(--ice)}
-  @media(max-width:480px){.modetoggle{flex-direction:column}}
-  .pill.express{background:rgba(88,198,216,.22);color:var(--ice)}
 </style>
 </head>
 <body>
@@ -148,10 +142,6 @@
       <div class="seg" style="--sc:var(--c1)"><div class="cn">Force</div><div class="ct">5 séances</div><div class="cr">couché · tractions · squat · militaire · soulevé</div><div class="cd">la charge monte à chaque cycle</div></div>
       <div class="seg" style="--sc:var(--c2)"><div class="cn">Course</div><div class="ct">3 séances</div><div class="cr">endurance · côte · piste</div><div class="cd">crescendo, test 5 km au cycle 5</div></div>
       <div class="seg" style="--sc:var(--c3)"><div class="cn">Cycles</div><div class="ct">5 cycles</div><div class="cr">en boucle, à ton rythme</div><div class="cd">cycle 4 allégé</div></div>
-    </div>
-    <div class="modetoggle" id="modeToggle">
-      <button class="modebtn" data-mode="0">Format complet</button>
-      <button class="modebtn" data-mode="1">🔁 Circuit 30 min</button>
     </div>
   </header>
 </div>
@@ -180,16 +170,16 @@
         <li><b>Séance 2</b> — squat (lourd) + tractions (léger)</li>
         <li><b>Séance 3</b> — développé militaire (lourd) + squat (léger)</li>
         <li><b>Séance 4</b> — soulevé de terre (lourd) + développé militaire (léger)</li>
-        <li><b>Séance 5</b> — développé couché (lourd) + soulevé de terre (léger)</li>
-        <li>L'exercice lourd passe toujours en premier.</li>
+        <li><b>Séance 5</b> — développé couché (lourd) + dips. Rien d'autre : pas de jambes, pas de supersets.</li>
+        <li>L'exercice lourd passe toujours en premier. Le soulevé de terre n'est plus fait qu'en séance 4.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Les supersets de fin de séance</h4><ul>
-        <li><b>Triceps</b> (séances 1, 3, 4, 5) : extensions à la poulie → pompes ou dips, selon l'humeur.</li>
-        <li><b>Biceps</b> (séances 1, 2, 4, 5) : curl marteau à la poulie basse avec la corde → curl incliné assis, dos calé.</li>
-        <li>Les séances 1, 4 et 5 ont les deux. Si le temps manque, tu coupes un superset.</li>
+        <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie → pompes ou dips, selon l'humeur.</li>
+        <li><b>Biceps</b> (séances 1, 2, 4) : curl marteau à la poulie basse avec la corde → curl incliné assis, dos calé.</li>
+        <li>Les séances 1 et 4 ont les deux. La séance 5 n'en a pas : les dips travaillent déjà les triceps. Si le temps manque, tu coupes un superset.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Progression de la force</h4><ul>
-        <li><b>Lourd :</b> 4×5 (soulevé 3×5), repos 2-3 min. <b>Léger :</b> 3×8 (soulevé 3×6), repos 90 s.</li>
+        <li><b>Lourd :</b> 4×5 (soulevé 3×5), repos 2-3 min. <b>Léger :</b> 3×8, repos 90 s. <b>Dips :</b> 3×8, repos 90 s.</li>
         <li>À chaque cycle : <b>+2,5 kg</b> sur le haut du corps, <b>+5 kg</b> sur le squat et le soulevé.</li>
         <li>Toutes les reps sont propres : tu passes à la charge suivante. Sinon, tu répètes.</li>
         <li>Deux séances ratées de suite sur un exercice : −10 %, puis tu repars.</li>
@@ -210,13 +200,6 @@
         <li><b>🥊 Boxe</b> — au moins 2 séances par semaine, où tu veux.</li>
         <li><b>🏔️ Rando</b> chargée — quand tu peux.</li>
         <li>Une case de notes libres est sous chaque séance.</li>
-      </ul></div>
-      <div class="card whytours"><h4><span class="dot"></span>🔁 Mode Circuit 30 min</h4><ul>
-        <li>Bascule <b>toutes les séances de force</b> en circuit : les mêmes 2 à 4 exercices de la séance (les deux mouvements principaux + les accessoires), enchaînés en boucle.</li>
-        <li>Pas de repos entre les exercices d'un même tour, juste le temps de changer de poste. Le repos complet (75 s) arrive seulement <b>une fois le tour fini</b>.</li>
-        <li>3 tours (2 en cycle allégé), mêmes charges et mêmes reps que le format complet — c'est l'organisation du temps qui change, pas l'intensité.</li>
-        <li>Les séances de course ne sont pas concernées.</li>
-        <li>Le bouton est en haut de page, ton choix est mémorisé.</li>
       </ul></div>
     </div>
   </section>
@@ -281,48 +264,36 @@ const LOADS={
  dl   :{h:[105,110,115,120,125],v:[90,95,100,105,110]}
 };
 const NAMES={bench:'Développé couché',pull:'Tractions lestées',squat:'Squat talons surélevés',ohp:'Développé militaire',dl:'Soulevé de terre'};
-const SHORT={bench:'couché',pull:'tractions',squat:'squat',ohp:'militaire',dl:'soulevé'};
+const SHORT={bench:'couché',pull:'tractions',squat:'squat',ohp:'militaire',dl:'soulevé',dips:'dips'};
+const DIPS=[0,2.5,5,7.5,10];
 const ROT=[
  {main:[['pull','h'],['bench','v']],tri:1,bi:1},
  {main:[['squat','h'],['pull','v']],tri:0,bi:1},
  {main:[['ohp','h'],['squat','v']],tri:1,bi:0},
  {main:[['dl','h'],['ohp','v']],tri:1,bi:1},
- {main:[['bench','h'],['dl','v']],tri:1,bi:1}
+ {main:[['bench','h']],dips:1,tri:0,bi:0}
 ];
-function liftSession(pos,c,lite,express){
+function liftSession(pos,c,lite){
   const r=ROT[pos];
   const items=[];
-  if(lite)items.push("~Cycle allégé : un tour de moins, mêmes charges");
-  if(express){
-    const rounds=lite?2:3;
-    items.push("~Format circuit 30 min : les mêmes exercices, en boucle — "+rounds+" tours, juste le temps de changer de poste entre les exercices, repos complet seulement entre les tours");
-    items.push("~Échauffement rapide 2 min : rotation externe élastique");
-    const stations=[];
-    r.main.forEach(function(m){
-      const k=m[0],mode=m[1],ld=LOADS[k][mode][c];
-      const reps=mode==='h'?5:(k==='dl'?6:8);
-      const load=k==='pull'?'+'+nf(ld)+' kg':nf(ld)+' kg';
-      stations.push('🏋️ '+NAMES[k]+' <b>'+reps+' reps @ '+load+'</b> · '+(mode==='h'?'lourd':'léger'));
-    });
-    if(r.tri)stations.push("💪 Extensions poulie (corde) 10-12 → pompes ou dips 10-15");
-    if(r.bi)stations.push("💪 Curl marteau poulie basse (corde) 10-12 → curl incliné assis 10-12");
-    stations.forEach(function(s){items.push(s+" · pas de repos, tu passes au poste suivant");});
-    items.push("~"+rounds+" tours complets de ce circuit · repos 75 s entre chaque tour");
-  }else{
-    items.push("~Échauffement 5 min : rotation externe élastique + Y-T-W, puis montées en charge");
-    r.main.forEach(function(m){
-      const k=m[0],mode=m[1],ld=LOADS[k][mode][c];
-      let sets=mode==='h'?(k==='dl'?3:4):3;
-      const reps=mode==='h'?5:(k==='dl'?6:8);
-      if(lite)sets-=1;
-      const load=k==='pull'?'+'+nf(ld)+' kg':nf(ld)+' kg';
-      items.push('🏋️ '+NAMES[k]+' <b>'+sets+'×'+reps+' @ '+load+'</b> · '+(mode==='h'?'lourd · repos 2-3 min':'léger · repos 90 s'));
-    });
-    const ss=lite?2:3;
-    if(r.tri)items.push("💪 Superset triceps ×"+ss+" : extensions poulie (corde) 10-12 → pompes ou dips, selon l'humeur, 10-15 · repos 60 s");
-    if(r.bi)items.push("💪 Superset biceps ×"+ss+" : curl marteau poulie basse (corde) 10-12 → curl incliné assis, dos calé, 10-12 · repos 60 s");
+  if(lite)items.push("~Cycle allégé : une série de moins par exercice, mêmes charges");
+  items.push("~Échauffement 5 min : rotation externe élastique + Y-T-W, puis montées en charge");
+  r.main.forEach(function(m){
+    const k=m[0],mode=m[1],ld=LOADS[k][mode][c];
+    let sets=mode==='h'?(k==='dl'?3:4):3;
+    const reps=mode==='h'?5:(k==='dl'?6:8);
+    if(lite)sets-=1;
+    const load=k==='pull'?'+'+nf(ld)+' kg':nf(ld)+' kg';
+    items.push('🏋️ '+NAMES[k]+' <b>'+sets+'×'+reps+' @ '+load+'</b> · '+(mode==='h'?'lourd · repos 2-3 min':'léger · repos 90 s'));
+  });
+  if(r.dips){
+    const ds=lite?2:3,dl=DIPS[c];
+    items.push('🏋️ Dips <b>'+ds+'×8 @ '+(dl?'+'+nf(dl)+' kg':'poids du corps')+'</b> · léger · repos 90 s · buste légèrement penché, descente contrôlée, amplitude sans douleur à l’épaule');
   }
-  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT[r.main[0][0]]+' + '+SHORT[r.main[1][0]]+(express?' <span class="pill express">circuit 30 min</span>':''),p:'force',i:items};
+  const ss=lite?2:3;
+  if(r.tri)items.push("💪 Superset triceps ×"+ss+" : extensions poulie (corde) 10-12 → pompes ou dips, selon l'humeur, 10-15 · repos 60 s");
+  if(r.bi)items.push("💪 Superset biceps ×"+ss+" : curl marteau poulie basse (corde) 10-12 → curl incliné assis, dos calé, 10-12 · repos 60 s");
+  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT[r.main[0][0]]+' + '+(r.main[1]?SHORT[r.main[1][0]]:'dips'),p:'force',i:items};
 }
 function runSessions(c){
   const test=(c===4);
@@ -352,13 +323,13 @@ function addSession(sec,s,id){
   card.appendChild(sess);sec.appendChild(card);
 }
 function renderCycle(cy,ci){
-  const sec=document.getElementById('sec-'+cy.id);sec.innerHTML='';sec.style.setProperty('--accent',cy.accent);
+  const sec=document.getElementById('sec-'+cy.id);sec.style.setProperty('--accent',cy.accent);
   const head=el('div','sechead');head.appendChild(el('h2',null,'Cycle '+(ci+1)));head.appendChild(el('span','tag','5 séances de force · 3 séances de course'));sec.appendChild(head);
   const bar=el('div','accentbar');bar.style.background=cy.accent;sec.appendChild(bar);
   sec.appendChild(el('p','secfocus',cy.focus));
   const prog=el('div','prog');prog.innerHTML='<div class="bar"><div class="fill" style="background:'+cy.accent+'"></div></div><div class="num"></div>';sec.appendChild(prog);
   sec.appendChild(el('div','grp','Force · 5 séances'));
-  for(let pos=0;pos<5;pos++)addSession(sec,liftSession(pos,ci,!!cy.lite,!!store.mem.express),cy.id+'-f'+(pos+1));
+  for(let pos=0;pos<5;pos++)addSession(sec,liftSession(pos,ci,!!cy.lite),cy.id+'-f'+(pos+1));
   sec.appendChild(el('div','grp','Course · 3 séances'));
   runSessions(ci).forEach(function(s,j){addSession(sec,s,cy.id+'-r'+(j+1));});
   if(ci<CYCLES.length-1){
@@ -394,14 +365,7 @@ document.querySelector('main').addEventListener('click',e=>{
 });
 document.querySelector('main').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){const c=e.target.closest('.chk');if(c){e.preventDefault();toggle(c);}}});
 document.querySelector('main').addEventListener('input',e=>{const inp=e.target.closest('.loginp');if(!inp)return;const k=inp.dataset.log,v=inp.value.trim();if(v)store.mem[k]=inp.value;else delete store.mem[k];store.save();});
-function setMode(express){
-  store.mem.express=!!express;store.save();
-  document.querySelectorAll('.modebtn').forEach(b=>b.classList.toggle('on',(b.dataset.mode==='1')===!!express));
-  CYCLES.forEach(renderCycle);
-}
-document.getElementById('modeToggle').addEventListener('click',e=>{const b=e.target.closest('.modebtn');if(b)setMode(b.dataset.mode==='1');});
 store.load();
-document.querySelectorAll('.modebtn').forEach(b=>b.classList.toggle('on',(b.dataset.mode==='1')===!!store.mem.express));
 CYCLES.forEach(renderCycle);
 </script>
 </body>
