@@ -140,7 +140,7 @@
     <p class="sub">Chaque cycle contient 5 séances de force et 3 séances de course. Tu les fais à ton rythme, sans jour imposé. Quand tout est coché, tu passes au cycle suivant. Tu notes ce que tu as fait quand tu veux.</p>
     <div class="band">
       <div class="seg" style="--sc:var(--c1)"><div class="cn">Force</div><div class="ct">5 séances</div><div class="cr">couché · tractions · squat · militaire · soulevé</div><div class="cd">la charge monte à chaque cycle</div></div>
-      <div class="seg" style="--sc:var(--c2)"><div class="cn">Course</div><div class="ct">3 séances</div><div class="cr">endurance · côte · piste</div><div class="cd">crescendo, test 5 km au cycle 5</div></div>
+      <div class="seg" style="--sc:var(--c2)"><div class="cn">Course</div><div class="ct">3 séances</div><div class="cr">endurance · côte · fartlek</div><div class="cd">crescendo, test 5 km au cycle 5</div></div>
       <div class="seg" style="--sc:var(--c3)"><div class="cn">Cycles</div><div class="ct">5 cycles</div><div class="cr">en boucle, à ton rythme</div><div class="cd">cycle 4 allégé</div></div>
     </div>
   </header>
@@ -160,9 +160,9 @@
     <div class="cards">
       <div class="card"><h4><span class="dot"></span>Un cycle</h4><ul>
         <li><b>5 séances de force</b>, toujours dans l'ordre : 1, 2, 3, 4, 5.</li>
-        <li><b>3 séances de course</b> : endurance, côte, piste.</li>
+        <li><b>3 séances de course</b> : endurance, côte, fartlek.</li>
         <li>Tu mélanges force et course comme ça t'arrange.</li>
-        <li>Évite la piste juste après un squat ou un soulevé lourd.</li>
+        <li>Évite le fartlek juste après un squat ou un soulevé lourd.</li>
         <li>Tout est coché : tu passes au cycle suivant.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>La force : 5 séances</h4><ul>
@@ -188,7 +188,7 @@
       <div class="card"><h4><span class="dot"></span>La course : 3 séances</h4><ul>
         <li><b>Endurance fondamentale :</b> allure facile, tu peux parler. De 5 à 8 km.</li>
         <li><b>Fractionné en côte :</b> force et puissance de course.</li>
-        <li><b>Piste :</b> accélération et vitesse, de 30 m jusqu'au 300 m.</li>
+        <li><b>Fartlek :</b> course continue avec des changements de rythme, de 5 à 10 km.</li>
         <li><b>Cycle 5 :</b> test 5 km chrono à la place de la côte. Ton temps sert de départ pour la suite.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Ménager l'épaule</h4><ul>
@@ -249,12 +249,12 @@ const CYCLES=[
 ];
 const EF=["5 km","6 km","8 km","6 km","5 km"];
 const COTE=["8×40 s","10×40 s","6×60 s","5×40 s relâché",null];
-const PISTE=[
- "4×30 m (récup 60 s) · 4×60 m (récup 2'30)",
- "4×60 m (récup 2'30) · 3×100 m (récup 3')",
- "2×100 m · 2×150 m · 1×200 m (récup 4-5')",
- "3×30 m · 3×60 m — relâché",
- "2×100 m · 1×200 m · 1×300 m à 95 % (étape vers le 400 m)"
+const FARTLEK=[
+ "5 km dont 6×1 min vite / 2 min facile",
+ "6 km dont 8×1 min vite / 2 min facile",
+ "8 km dont 10×1 min vite / 90 s facile",
+ "6 km relâché, quelques accélérations libres de 20-30 s",
+ "10 km dont 10×1 min30 vite / 2 min facile"
 ];
 const LOADS={
  bench:{h:[80,82.5,85,87.5,90],v:[70,72.5,75,77.5,80]},
@@ -303,7 +303,7 @@ function runSessions(c){
   return [
     {k:'run',t:'Run 1 — Endurance fondamentale',p:'base aérobie',i:["🏃 <b>"+EF[c]+"</b> à allure facile · tu peux tenir une conversation","~Si le souffle monte, tu ralentis"]},
     {k:'run',t:'Run 2 — '+(test?'TEST 5 km chrono':'Fractionné côte'),p:test?'test':'côte',i:coteItems},
-    {k:'run',t:'Run 3 — Piste',p:'vitesse',i:["~12 min facile + accélérations + gammes (talons-fesses…)","🏃 <b>"+PISTE[c]+"</b>","~5 min facile"]}
+    {k:'run',t:'Run 3 — Fartlek',p:'fartlek',i:["~15 min facile pour se mettre en jambes","🏃 <b>"+FARTLEK[c]+"</b>","~5-10 min retour au calme"]}
   ];
 }
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
