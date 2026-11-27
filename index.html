@@ -173,10 +173,11 @@
         <li><b>Séance 5</b> — développé couché (lourd) + dips. Rien d'autre : pas de jambes, pas de supersets.</li>
         <li>L'exercice lourd passe toujours en premier. Le soulevé de terre n'est plus fait qu'en séance 4.</li>
       </ul></div>
-      <div class="card"><h4><span class="dot"></span>Les supersets de fin de séance</h4><ul>
-        <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie → pompes ou dips, selon l'humeur.</li>
-        <li><b>Biceps</b> (séances 1, 2, 4) : curl marteau à la poulie basse avec la corde → curl incliné assis, dos calé.</li>
-        <li>Les séances 1 et 4 ont les deux. La séance 5 n'en a pas : les dips travaillent déjà les triceps. Si le temps manque, tu coupes un superset.</li>
+      <div class="card"><h4><span class="dot"></span>Les séries dégressives de fin de séance</h4><ul>
+        <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie (corde), une seule série par charge.</li>
+        <li><b>Biceps</b> (séances 1, 2, 4) : curl marteau à la poulie basse avec la corde, une seule série par charge.</li>
+        <li>Pas de nombre de reps fixé : tu charges, tu vas à l'échec, tu baisses la charge, tu repars à l'échec, et tu recommences jusqu'à ne plus pouvoir bouger la barre. À chaque séance.</li>
+        <li>Les séances 1 et 4 ont les deux. La séance 5 n'en a pas : les dips travaillent déjà les triceps.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Progression de la force</h4><ul>
         <li><b>Lourd :</b> 4×5 (soulevé 3×5), repos 2-3 min. <b>Léger :</b> 3×8, repos 90 s. <b>Dips :</b> 3×8, repos 90 s.</li>
@@ -290,9 +291,8 @@ function liftSession(pos,c,lite){
     const ds=lite?2:3,dl=DIPS[c];
     items.push('🏋️ Dips <b>'+ds+'×8 @ '+(dl?'+'+nf(dl)+' kg':'poids du corps')+'</b> · léger · repos 90 s · buste légèrement penché, descente contrôlée, amplitude sans douleur à l’épaule');
   }
-  const ss=lite?2:3;
-  if(r.tri)items.push("💪 Superset triceps ×"+ss+" : extensions poulie (corde) 10-12 → pompes ou dips, selon l'humeur, 10-15 · repos 60 s");
-  if(r.bi)items.push("💪 Superset biceps ×"+ss+" : curl marteau poulie basse (corde) 10-12 → curl incliné assis, dos calé, 10-12 · repos 60 s");
+  if(r.tri)items.push("💪 Extension triceps poulie (corde) — <b>série dégressive à l'échec</b> : tu charges, tu vas à l'échec, tu baisses la charge, tu repars à l'échec, et tu recommences jusqu'à ne plus pouvoir bouger la barre");
+  if(r.bi)items.push("💪 Curl biceps marteau poulie basse (corde) — <b>série dégressive à l'échec</b> : même principe, tu baisses la charge à chaque échec jusqu'au bout");
   return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT[r.main[0][0]]+' + '+(r.main[1]?SHORT[r.main[1][0]]:'dips'),p:'force',i:items};
 }
 function runSessions(c){
