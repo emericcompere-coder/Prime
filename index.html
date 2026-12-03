@@ -124,6 +124,17 @@
   .lastc{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--mist)}
   .tab[data-b="c4"].on{background:var(--ice);border-color:var(--ice)}
   .tab[data-b="c5"].on{background:var(--snow);border-color:var(--snow)}
+  .exportbtn{margin-top:18px;font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--ice);background:var(--granite2);border:1px solid rgba(88,198,216,.4);border-radius:10px;padding:10px 16px;cursor:pointer;transition:.18s}
+  .exportbtn:hover{background:var(--granite3)}
+  .modal-overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-box{background:var(--granite2);border:1px solid var(--faint);border-radius:14px;padding:22px;max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column}
+  .modal-box h3{font-family:var(--disp);font-weight:700;font-size:24px;text-transform:uppercase;margin-bottom:8px}
+  .modal-box p{color:var(--mist);font-size:14px;margin-bottom:12px}
+  .modal-ta{flex:1;min-height:260px;background:var(--granite3);border:1px solid var(--faint);border-radius:8px;color:var(--snow);font-family:var(--mono);font-size:12px;padding:12px;resize:vertical;line-height:1.5}
+  .modal-actions{display:flex;gap:10px;margin-top:14px}
+  .modal-btn{font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:.02em;text-transform:uppercase;border:none;border-radius:999px;padding:10px 20px;cursor:pointer}
+  .modal-btn.primary{background:var(--ice);color:var(--granite)}
+  .modal-btn.ghost{background:var(--granite3);color:var(--snow);border:1px solid var(--faint)}
 </style>
 </head>
 <body>
@@ -143,7 +154,19 @@
       <div class="seg" style="--sc:var(--c2)"><div class="cn">Course</div><div class="ct">3 séances</div><div class="cr">endurance · côte · fartlek</div><div class="cd">crescendo, test 5 km au cycle 5</div></div>
       <div class="seg" style="--sc:var(--c3)"><div class="cn">Cycles</div><div class="ct">5 cycles</div><div class="cr">en boucle, à ton rythme</div><div class="cd">cycle 4 allégé</div></div>
     </div>
+    <button class="exportbtn" id="exportBtn">📋 Exporter mes données</button>
   </header>
+</div>
+<div class="modal-overlay" id="exportModal" style="display:none">
+  <div class="modal-box">
+    <h3>Export de tes données</h3>
+    <p>Copie ce texte (bouton ci-dessous ou sélection manuelle) et envoie-le pour que je puisse analyser tes séances.</p>
+    <textarea class="modal-ta" id="exportTa" readonly></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn primary" id="exportCopyBtn">Copier</button>
+      <button class="modal-btn ghost" id="exportCloseBtn">Fermer</button>
+    </div>
+  </div>
 </div>
 <nav><div class="navin" id="tabs">
   <button class="tab on" data-sec="over">Vue d'ensemble</button>
@@ -358,6 +381,50 @@ function showTab(key){
   document.querySelectorAll('main section').forEach(x=>x.classList.toggle('on',x.id==='sec-'+key));
   window.scrollTo({top:0,behavior:'smooth'});
 }
+const stripTags=t=>String(t).replace(/<[^>]+>/g,'');
+function fmtSession(s,id){
+  const done=!!store.mem[id];
+  const out=[(done?'[FAIT] ':'[PAS FAIT] ')+stripTags(s.t)];
+  s.i.forEach(function(x,xi){
+    if(x.charAt(0)==='~')return;
+    const note=store.mem['L:'+id+'-'+xi];
+    out.push('   '+stripTags(x)+' → '+(note?note:'(rien noté)'));
+  });
+  const nk=store.mem['N:'+id];
+  if(nk)out.push('   Notes libres : '+nk);
+  return out.join('\n');
+}
+function exportData(){
+  const lines=['Export Programme Prime — '+new Date().toLocaleDateString('fr-FR'),''];
+  CYCLES.forEach(function(cy,ci){
+    lines.push('=== Cycle '+(ci+1)+' ===');
+    for(let pos=0;pos<5;pos++){
+      const id=cy.id+'-f'+(pos+1);
+      lines.push(fmtSession(liftSession(pos,ci,!!cy.lite),id));
+    }
+    runSessions(ci).forEach(function(s,j){
+      lines.push(fmtSession(s,cy.id+'-r'+(j+1)));
+    });
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  document.getElementById('exportTa').value=exportData();
+  document.getElementById('exportModal').style.display='flex';
+});
+document.getElementById('exportCloseBtn').addEventListener('click',()=>{document.getElementById('exportModal').style.display='none';});
+document.getElementById('exportCopyBtn').addEventListener('click',()=>{
+  const ta=document.getElementById('exportTa');
+  ta.select();
+  const btn=document.getElementById('exportCopyBtn');
+  const done=()=>{btn.textContent='Copié ✓';setTimeout(()=>{btn.textContent='Copier';},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done).catch(()=>{try{document.execCommand('copy');done();}catch(e){}});
+  }else{
+    try{document.execCommand('copy');done();}catch(e){}
+  }
+});
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showTab(t.dataset.sec);});
 document.querySelector('main').addEventListener('click',e=>{
   const c=e.target.closest('.chk');if(c){toggle(c);return;}
