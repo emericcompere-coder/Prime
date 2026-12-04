@@ -136,6 +136,58 @@
   .modal-btn.primary{background:var(--ice);color:var(--granite)}
   .modal-btn.ghost{background:var(--granite3);color:var(--snow);border:1px solid var(--faint)}
 </style>
+<style id="gat2-style">
+#gat2-module{
+  --g2-bg:var(--granite); --g2-card:var(--granite2); --g2-line:var(--granite3); --g2-text:var(--snow);
+  --g2-muted:var(--mist); --g2-accent:var(--ice); --g2-silver:var(--ice); --g2-ok:var(--c1);
+  --g2-warn:var(--c2); --g2-bad:var(--c3);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--g2-text); background:var(--g2-bg); max-width:720px; margin:0 auto;
+  padding:16px 14px 40px; line-height:1.45; -webkit-text-size-adjust:100%;
+}
+#gat2-module *{box-sizing:border-box}
+#gat2-module h2{font-size:1.35rem;margin:0 0 2px;letter-spacing:.3px}
+#gat2-module h3{font-size:1.02rem;margin:18px 0 8px;color:var(--g2-silver)}
+#gat2-module .g2-sub{color:var(--g2-muted);font-size:.88rem;margin:0 0 14px}
+#gat2-module .g2-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px}
+#gat2-module .g2-tab{flex:0 0 auto;background:var(--g2-card);color:var(--g2-muted);border:1px solid var(--g2-line);
+  border-radius:999px;padding:8px 14px;font-size:.9rem;cursor:pointer}
+#gat2-module .g2-tab.on{color:var(--granite);background:var(--g2-silver);border-color:var(--g2-silver);font-weight:600}
+#gat2-module .g2-view{display:none}
+#gat2-module .g2-view.on{display:block}
+#gat2-module .g2-card{background:var(--g2-card);border:1px solid var(--g2-line);border-radius:14px;padding:14px;margin:0 0 12px}
+#gat2-module .g2-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#gat2-module .g2-btn{background:var(--g2-line);color:var(--g2-text);border:0;border-radius:10px;padding:9px 13px;
+  font-size:.92rem;cursor:pointer}
+#gat2-module .g2-btn.main{background:var(--g2-silver);color:var(--granite);font-weight:600}
+#gat2-module .g2-pill{display:inline-block;font-size:.75rem;padding:3px 9px;border-radius:999px;
+  background:var(--g2-line);color:var(--g2-accent);margin-right:6px}
+#gat2-module .g2-muted{color:var(--g2-muted);font-size:.86rem}
+#gat2-module ol,#gat2-module ul{margin:6px 0 0;padding-left:20px}
+#gat2-module li{margin:3px 0}
+#gat2-module label.g2-check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--g2-line);cursor:pointer}
+#gat2-module label.g2-check:first-of-type{border-top:0}
+#gat2-module label.g2-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--g2-ok);flex:0 0 auto}
+#gat2-module .g2-done .g2-ttl{text-decoration:line-through;color:var(--g2-muted)}
+#gat2-module .g2-ttl{font-weight:600}
+#gat2-module details{border-top:1px solid var(--g2-line);padding-top:6px;margin-top:6px}
+#gat2-module summary{cursor:pointer;color:var(--g2-muted);font-size:.86rem}
+#gat2-module textarea,#gat2-module input[type=number],#gat2-module input[type=text]{
+  width:100%;background:var(--g2-bg);color:var(--g2-text);border:1px solid var(--g2-line);border-radius:10px;
+  padding:9px 10px;font-size:.95rem;font-family:inherit}
+#gat2-module input[type=number]{width:64px;text-align:center}
+#gat2-module .g2-draw{font-size:1.05rem;font-weight:600;margin:10px 0 0;min-height:1.4em}
+#gat2-module .g2-serie{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;margin:6px 0}
+#gat2-module .g2-code{font-weight:700;color:var(--g2-silver)}
+#gat2-module .g2-score{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--g2-line)}
+#gat2-module .g2-total{font-size:1.1rem;font-weight:700}
+#gat2-module .ok{color:var(--g2-ok)} #gat2-module .warn{color:var(--g2-warn)} #gat2-module .bad{color:var(--g2-bad)}
+#gat2-module table{width:100%;border-collapse:collapse;font-size:.88rem}
+#gat2-module th,#gat2-module td{text-align:left;padding:7px 6px;border-top:1px solid var(--g2-line);vertical-align:top}
+#gat2-module th{color:var(--g2-muted);font-weight:600}
+#gat2-module .g2-bar{height:8px;background:var(--g2-line);border-radius:99px;overflow:hidden;margin-top:8px}
+#gat2-module .g2-bar>i{display:block;height:100%;background:var(--g2-silver)}
+</style>
 </head>
 <body>
 <div class="topo" aria-hidden="true">
@@ -175,6 +227,7 @@
   <button class="tab" data-sec="c3" data-b="c3">Cycle 3</button>
   <button class="tab" data-sec="c4" data-b="c4">Cycle 4 · allégé</button>
   <button class="tab" data-sec="c5" data-b="c5">Cycle 5 · test</button>
+  <button class="tab" data-sec="gat2">GAT 2</button>
 </div></nav>
 <main class="wrap">
   <section id="sec-over" class="on">
@@ -232,6 +285,175 @@
   <section id="sec-c3"></section>
   <section id="sec-c4"></section>
   <section id="sec-c5"></section>
+  <section id="sec-gat2">
+<div id="gat2-module">
+  <h2>Gant d'Argent Technique 2</h2>
+  <p class="g2-sub" id="g2-headline"></p>
+
+  <nav class="g2-tabs">
+    <button class="g2-tab on" data-view="semaine">Semaine</button>
+    <button class="g2-tab" data-view="series">Séries</button>
+    <button class="g2-tab" data-view="test">Test blanc</button>
+    <button class="g2-tab" data-view="assauts">Assauts</button>
+    <button class="g2-tab" data-view="reperes">Repères</button>
+  </nav>
+
+  <!-- SEMAINE -->
+  <div class="g2-view on" data-view="semaine">
+    <div class="g2-card">
+      <div class="g2-row">
+        <button class="g2-btn" id="g2-prev">◀</button>
+        <div style="text-align:center">
+          <div class="g2-ttl" id="g2-weektitle"></div>
+          <div class="g2-muted" id="g2-weekdates"></div>
+        </div>
+        <button class="g2-btn" id="g2-next">▶</button>
+      </div>
+      <div class="g2-bar"><i id="g2-progress"></i></div>
+      <p class="g2-muted" id="g2-phase" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="g2-card" id="g2-checklist"></div>
+
+    <div class="g2-card">
+      <div class="g2-row">
+        <div>
+          <div class="g2-ttl">Shadow GAT</div>
+          <div class="g2-muted">Échauffement avant chaque séance de force Prime</div>
+        </div>
+        <button class="g2-btn main" id="g2-drawshadow">Tirer 2 séries</button>
+      </div>
+      <div class="g2-draw" id="g2-shadowresult"></div>
+      <p class="g2-muted" style="margin:6px 0 0">Chaque série 5 fois, lentement puis vite.</p>
+    </div>
+
+    <div class="g2-card">
+      <div class="g2-ttl" style="margin-bottom:6px">Notes de la semaine</div>
+      <textarea id="g2-notes" rows="3" placeholder="Séries à retravailler, sensations, retours d'Yves…"></textarea>
+    </div>
+  </div>
+
+  <!-- SÉRIES -->
+  <div class="g2-view" data-view="series">
+    <div class="g2-card">
+      <p class="g2-muted" style="margin:0">Séries d'entraînement. Remplace-les par les séries officielles dès que tu les as : touche une série pour la modifier. Toutes les séries se tirent dans la même garde.</p>
+    </div>
+    <div id="g2-serieslist"></div>
+    <button class="g2-btn" id="g2-resetseries">Revenir aux séries d'origine</button>
+    <div class="g2-card" style="margin-top:12px">
+      <div class="g2-ttl">Méthode pour une série</div>
+      <ol>
+        <li>Décompose : chaque coup seul, 10 fois.</li>
+        <li>Enchaîne lentement : 10 fois, sans temps mort.</li>
+        <li>Accélère : 5 fois à vitesse réelle, sur cible.</li>
+        <li>Valide : 3 essais filmés, note sur 5.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- TEST BLANC -->
+  <div class="g2-view" data-view="test">
+    <div class="g2-card">
+      <div class="g2-row">
+        <div>
+          <div class="g2-ttl">Nouveau test blanc</div>
+          <div class="g2-muted">2 séries tirées par atelier, comme à l'examen</div>
+        </div>
+        <button class="g2-btn main" id="g2-drawtest">Tirer</button>
+      </div>
+      <div id="g2-testform"></div>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">Grille de notation (sur 5)</div>
+      <table>
+        <tr><th>5</th><td>Touches nettes, bonne surface, retour en garde, aucun temps mort</td></tr>
+        <tr><th>4</th><td>Une petite imprécision (garde basse, appui léger)</td></tr>
+        <tr><th>3</th><td>Un coup mal armé ou une touche approximative</td></tr>
+        <tr><th>2</th><td>Un temps mort ou une perte d'équilibre</td></tr>
+        <tr><th>1</th><td>Série incomplète ou ordre des coups faux</td></tr>
+      </table>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">Historique</div>
+      <div id="g2-history"></div>
+    </div>
+  </div>
+
+  <!-- ASSAUTS -->
+  <div class="g2-view" data-view="assauts">
+    <div class="g2-card">
+      <div class="g2-row">
+        <div class="g2-ttl">Thème d'attaque</div>
+        <button class="g2-btn main" data-drawtheme="att">Tirer</button>
+      </div>
+      <div class="g2-draw" id="g2-theme-att"></div>
+    </div>
+    <div class="g2-card">
+      <div class="g2-row">
+        <div class="g2-ttl">Thème de défense</div>
+        <button class="g2-btn main" data-drawtheme="def">Tirer</button>
+      </div>
+      <div class="g2-draw" id="g2-theme-def"></div>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">Format examen</div>
+      <ul>
+        <li>Assaut 1 : attaque. Assaut 2 : défense.</li>
+        <li>Chaque assaut : 2 reprises de 1 min 30, 1 min de repos.</li>
+        <li>2 min entre les deux assauts.</li>
+        <li>20 points par assaut. Seuil : 24/40.</li>
+      </ul>
+    </div>
+    <div class="g2-card" id="g2-themelist"></div>
+  </div>
+
+  <!-- REPÈRES -->
+  <div class="g2-view" data-view="reperes">
+    <div class="g2-card">
+      <div class="g2-ttl">L'examen GAT 2</div>
+      <ul>
+        <li>Techniques imposées : 4 ateliers, 2 séries tirées sur 5 par atelier, chacune sur 5. Total /40.</li>
+        <li>4 essais maximum par série, le meilleur compte.</li>
+        <li>Assauts à thèmes : /40.</li>
+        <li>Seuil : 24/40 dans chaque épreuve. Objectif aux tests blancs : 30/40.</li>
+      </ul>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">Placement avec Prime</div>
+      <ul>
+        <li>Force : lundi, mercredi, vendredi.</li>
+        <li>Runs : mardi matin, jeudi matin, dimanche.</li>
+        <li>S2 (squat lourd) et S4 (soulevé lourd) : lundi ou mercredi. Jamais le vendredi, veille des assauts.</li>
+        <li>Si S2 ou S4 tombe un vendredi : repos, et tu la fais le lundi.</li>
+        <li>Pas de force le samedi ni le dimanche.</li>
+        <li>Ischios lourds le jeudi soir : séries de pieds à vitesse moyenne.</li>
+        <li>Semaine de compétition du club : shadow GAT seul.</li>
+        <li>Phase 4 : fais tomber le Cycle 4 (allégé) de Prime, ou enlève une série par exercice.</li>
+      </ul>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">À vérifier auprès de la fédération</div>
+      <ul>
+        <li>Règlement GAT 2 et GAT 3 à jour (le plan s'appuie sur le Mémento 2017).</li>
+        <li>Liste officielle des 5 séries de chaque atelier.</li>
+        <li>Date et lieu de la session GAT 2.</li>
+        <li>Délai minimum entre les degrés.</li>
+        <li>Conditions d'inscription.</li>
+      </ul>
+    </div>
+    <div class="g2-card">
+      <div class="g2-ttl">GAT 3 (saison 2027-2028)</div>
+      <ul>
+        <li>Choisir ton partenaire d'étude de forme avant mars 2027.</li>
+        <li>Juin 2027 : première version de l'étude de forme (20 à 25 coups).</li>
+        <li>Été 2027 : répétitions et relecture par un professeur titulaire du GAT 3.</li>
+        <li>Seuil : 60/80.</li>
+      </ul>
+    </div>
+    <button class="g2-btn" id="g2-resetall" style="margin-top:4px">Effacer toutes les données GAT 2</button>
+  </div>
+</div>
+  </section>
   <footer>Programme Prime · Emeric — 5 cycles en boucle. Les kilos sont des cibles : tu notes ce que tu fais, tu montes quand c'est propre.</footer>
 </main>
 <script>
@@ -434,6 +656,295 @@ document.querySelector('main').addEventListener('keydown',e=>{if(e.key===' '||e.
 document.querySelector('main').addEventListener('input',e=>{const inp=e.target.closest('.loginp');if(!inp)return;const k=inp.dataset.log,v=inp.value.trim();if(v)store.mem[k]=inp.value;else delete store.mem[k];store.save();});
 store.load();
 CYCLES.forEach(renderCycle);
+</script>
+<script id="gat2-script">
+(function(){
+  "use strict";
+  var root = document.getElementById("gat2-module");
+  if(!root) return;
+  var $ = function(s){ return root.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(root.querySelectorAll(s)); };
+
+  /* ---------- Stockage (préfixe isolé) ---------- */
+  var P = "prime_gat2_";
+  function load(k, d){ try{ var v = localStorage.getItem(P+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem(P+k, JSON.stringify(v)); }catch(e){} }
+
+  /* ---------- Calendrier ---------- */
+  var START = new Date(2026, 11, 7);      // lundi 7 décembre 2026
+  var TOTAL = 24;                          // session supposée fin mai 2027
+  var DAY = 86400000;
+  var PHASES = [
+    {n:1, from:1,  to:6,  name:"Fondations",        goal:"Connaître les 20 séries par cœur, gestes propres. Séries lentes puis vitesse moyenne. Vidéo chaque semaine."},
+    {n:2, from:7,  to:12, name:"Automatisation",    goal:"Séries à pleine vitesse, en déplacement. Premiers assauts à thèmes le samedi."},
+    {n:3, from:13, to:20, name:"Spécifique examen", goal:"Reproduire l'examen : tirage au sort, 4 essais max, assauts au format exact."},
+    {n:4, from:21, to:24, name:"Affûtage",          goal:"Volume réduit de 40 %, qualité uniquement. Semaine de l'examen : shadow GAT seul."}
+  ];
+  var TESTS = {6:"Test blanc 1", 12:"Test blanc 2", 19:"Test blanc 3", 22:"Simulation 1", 23:"Simulation 2 (J-10)"};
+
+  function todayWeek(){
+    var now = new Date(); now.setHours(0,0,0,0);
+    var w = Math.floor((now - START)/DAY/7) + 1;
+    return Math.max(1, Math.min(TOTAL, w));
+  }
+  function phaseOf(w){ for(var i=0;i<PHASES.length;i++){ if(w>=PHASES[i].from && w<=PHASES[i].to) return PHASES[i]; } return PHASES[3]; }
+  function fmt(d){ return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"}); }
+
+  /* ---------- Séries ---------- */
+  var ATELIERS = {A:"Pieds", B:"Poings", C:"Pieds-poings-pieds", D:"Poings-pieds-poings"};
+  var DEFAULT_SERIES = {
+    A:["Chassé frontal avant médian → fouetté arrière figure",
+       "Coup de pied bas avant → revers latéral arrière figure",
+       "Fouetté avant médian → chassé latéral arrière",
+       "Chassé croisé avant → fouetté avant figure (sans reposer)",
+       "Revers frontal avant → chassé frontal arrière médian"],
+    B:["Direct avant → direct arrière → crochet avant",
+       "Direct avant figure → direct arrière corps → crochet avant figure",
+       "Crochet arrière → crochet avant → direct arrière",
+       "Uppercut arrière → crochet avant → direct arrière",
+       "Feinte de direct avant → direct arrière → crochet avant → direct arrière"],
+    C:["Coup de pied bas avant → direct arrière → fouetté avant figure",
+       "Chassé frontal avant → direct avant → direct arrière → fouetté arrière médian",
+       "Fouetté avant médian → crochet arrière → revers latéral avant figure",
+       "Chassé latéral avant → direct arrière → crochet avant → coup de pied bas avant",
+       "Revers frontal avant → direct arrière → chassé frontal avant"],
+    D:["Direct avant → fouetté arrière médian → direct arrière",
+       "Direct avant → direct arrière → chassé latéral avant → crochet arrière",
+       "Crochet avant → coup de pied bas avant → direct avant → direct arrière",
+       "Direct arrière → fouetté avant figure → crochet arrière",
+       "Uppercut arrière → chassé frontal avant → direct arrière → crochet avant"]
+  };
+  var series = load("series", null) || JSON.parse(JSON.stringify(DEFAULT_SERIES));
+
+  function allSeries(){ var out=[]; Object.keys(ATELIERS).forEach(function(k){ series[k].forEach(function(t,i){ out.push({code:k+(i+1), text:t}); }); }); return out; }
+  function pick(arr, n){ var a=arr.slice(), r=[]; while(r.length<n && a.length){ r.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); } return r; }
+
+  /* ---------- Thèmes d'assaut ---------- */
+  var THEMES = {
+    att:[["Attaque en pieds-poings","Ouvrir aux pieds, finir aux poings, ou l'inverse. Changer de niveau : bas, médian, haut."],
+         ["Attaque après feinte","Une feinte claire, puis l'attaque sur l'ouverture créée."],
+         ["Attaque sur préparation","Profiter du moment où l'adversaire arme ou avance."],
+         ["Pression et enchaînements longs","Avancer en enchaînant 3 à 4 coups, sans s'exposer au retour."]],
+    def:[["Esquive + riposte","Esquiver sans reculer trop loin, riposter tout de suite en 2 coups."],
+         ["Parade + riposte","Parer net (bloquée, chassée), riposter dans le même temps."],
+         ["Coup d'arrêt","Couper l'attaque adverse par un chassé ou un direct."],
+         ["Retrait + remise","Reculer d'un pas, puis revenir aussitôt avec un enchaînement."]]
+  };
+
+  /* ---------- Onglets ---------- */
+  $$(".g2-tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".g2-tab").forEach(function(x){ x.classList.toggle("on", x===b); });
+      $$(".g2-view").forEach(function(v){ v.classList.toggle("on", v.getAttribute("data-view")===b.getAttribute("data-view")); });
+    });
+  });
+
+  /* ---------- Vue Semaine ---------- */
+  var week = todayWeek();
+  var checks = load("checks", {});
+  var notes = load("notes", {});
+
+  function blocks(w){
+    var ph = phaseOf(w).n;
+    var odd = w % 2 === 1;
+    var tue = odd ? ["A","B"] : ["C","D"];
+    var thu = odd ? ["C","D"] : ["A","B"];
+    var lab = function(p){ return "Ateliers "+p[0]+" et "+p[1]+" ("+ATELIERS[p[0]]+" / "+ATELIERS[p[1]]+")"; };
+    var sat;
+    if(ph===1) sat = ["Séries en déplacement.","Assaut libre léger. Pas encore de thème."];
+    else if(ph===2) sat = ["2 assauts d'attaque, 2 assauts de défense.","2 × 1 min 30, un thème par assaut."];
+    else sat = ["2 assauts d'attaque, 2 assauts de défense.","Puis une simulation au format exact, notée par Yves."];
+    var list = [
+      {id:"mar", t:"Mardi soir — Bloc technique au sac (30 min)", s:lab(tue), d:[
+        "Les 10 séries, 3 fois lentement, au miroir (10 min).",
+        "Les mêmes, 3 fois à vitesse réelle, au sac (12 min).",
+        "Vidéo : 2 séries tirées au sort, note sur 5 (8 min)."]},
+      {id:"jeu", t:"Jeudi soir — Bloc technique avec partenaire (30 min)", s:lab(thu), d:[
+        "Les 10 séries aux pattes d'ours, 3 fois à vitesse réelle (20 min).",
+        "Cible mobile : le partenaire recule ou tourne (6 min).",
+        "Correction : la série la moins propre passe en priorité mardi (4 min)."]},
+      {id:"sam", t:"Samedi matin — Bloc assauts (40 min)", s:"Phase "+ph, d:sat},
+      {id:"sh1", t:"Shadow GAT avant la force du lundi", s:"10 min", d:[]},
+      {id:"sh2", t:"Shadow GAT avant la force du mercredi", s:"10 min", d:[]},
+      {id:"sh3", t:"Shadow GAT avant la force du vendredi", s:"10 min", d:[]}
+    ];
+    if(TESTS[w]) list.unshift({id:"test", t:TESTS[w], s:"Onglet Test blanc", d:["Examen complet, filmé. Vise 30/40 dans chaque épreuve."]});
+    return list;
+  }
+
+  function renderWeek(){
+    var monday = new Date(START.getTime() + (week-1)*7*DAY);
+    var sunday = new Date(monday.getTime() + 6*DAY);
+    var ph = phaseOf(week);
+    $("#g2-weektitle").textContent = "Semaine " + week + " / " + TOTAL;
+    $("#g2-weekdates").textContent = fmt(monday) + " → " + fmt(sunday);
+    $("#g2-progress").style.width = Math.round(week/TOTAL*100) + "%";
+    $("#g2-phase").textContent = "";
+    var pill = document.createElement("span"); pill.className="g2-pill"; pill.textContent = "Phase " + ph.n + " · " + ph.name;
+    $("#g2-phase").appendChild(pill);
+    $("#g2-phase").appendChild(document.createTextNode(ph.goal));
+
+    var box = $("#g2-checklist"); box.textContent = "";
+    var wk = checks[week] || {};
+    blocks(week).forEach(function(b){
+      var lab = document.createElement("label"); lab.className = "g2-check" + (wk[b.id] ? " g2-done" : "");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!wk[b.id];
+      cb.addEventListener("change", function(){
+        checks[week] = checks[week] || {}; checks[week][b.id] = cb.checked; save("checks", checks);
+        lab.classList.toggle("g2-done", cb.checked);
+      });
+      var body = document.createElement("div");
+      var ttl = document.createElement("div"); ttl.className = "g2-ttl"; ttl.textContent = b.t;
+      var sub = document.createElement("div"); sub.className = "g2-muted"; sub.textContent = b.s;
+      body.appendChild(ttl); body.appendChild(sub);
+      if(b.d.length){
+        var ol = document.createElement("ol");
+        b.d.forEach(function(x){ var li=document.createElement("li"); li.textContent=x; ol.appendChild(li); });
+        body.appendChild(ol);
+      }
+      lab.appendChild(cb); lab.appendChild(body); box.appendChild(lab);
+    });
+    $("#g2-notes").value = notes[week] || "";
+  }
+  $("#g2-prev").addEventListener("click", function(){ if(week>1){ week--; renderWeek(); } });
+  $("#g2-next").addEventListener("click", function(){ if(week<TOTAL){ week++; renderWeek(); } });
+  $("#g2-notes").addEventListener("input", function(e){ notes[week] = e.target.value; save("notes", notes); });
+  $("#g2-drawshadow").addEventListener("click", function(){
+    var r = pick(allSeries(), 2), out = $("#g2-shadowresult"); out.textContent = "";
+    r.forEach(function(s){ var d=document.createElement("div"); d.textContent = s.code + " — " + s.text; out.appendChild(d); });
+  });
+
+  var start = new Date(); start.setHours(0,0,0,0);
+  var headline = start < START ? "Début de la préparation le lundi 7 décembre 2026 · session visée fin mai 2027"
+                               : "Session visée fin mai 2027 (date à confirmer) · GAT 3 en 2027-2028";
+  $("#g2-headline").textContent = headline;
+
+  /* ---------- Vue Séries ---------- */
+  function renderSeries(){
+    var wrap = $("#g2-serieslist"); wrap.textContent = "";
+    Object.keys(ATELIERS).forEach(function(k){
+      var card = document.createElement("div"); card.className = "g2-card";
+      var h = document.createElement("div"); h.className = "g2-ttl"; h.textContent = "Atelier " + k + " — " + ATELIERS[k];
+      card.appendChild(h);
+      series[k].forEach(function(t, i){
+        var row = document.createElement("div"); row.className = "g2-serie";
+        var c = document.createElement("span"); c.className = "g2-code"; c.textContent = k + (i+1);
+        var inp = document.createElement("input"); inp.type = "text"; inp.value = t;
+        inp.addEventListener("change", function(){ series[k][i] = inp.value.trim() || DEFAULT_SERIES[k][i]; save("series", series); });
+        row.appendChild(c); row.appendChild(inp); card.appendChild(row);
+      });
+      wrap.appendChild(card);
+    });
+  }
+  /* Bouton en deux temps : 1er toucher = demande, 2e toucher (dans les 4 s) = action */
+  function twoStep(btn, action){
+    var label = btn.textContent, armed = false, timer = null;
+    btn.addEventListener("click", function(){
+      if(!armed){ armed = true; btn.textContent = "Toucher encore pour confirmer";
+        timer = setTimeout(function(){ armed = false; btn.textContent = label; }, 4000); return; }
+      clearTimeout(timer); armed = false; btn.textContent = label; action();
+    });
+  }
+  twoStep($("#g2-resetseries"), function(){
+    series = JSON.parse(JSON.stringify(DEFAULT_SERIES)); save("series", series); renderSeries();
+  });
+
+  /* ---------- Vue Test blanc ---------- */
+  var hist = load("history", []);
+  function cls(v){ return v>=30 ? "ok" : (v>=24 ? "warn" : "bad"); }
+
+  function renderTestForm(drawn){
+    var f = $("#g2-testform"); f.textContent = "";
+    var inputs = [];
+    drawn.forEach(function(s){
+      var r = document.createElement("div"); r.className = "g2-score";
+      var l = document.createElement("div"); l.textContent = s.code + " — " + s.text;
+      var n = document.createElement("input"); n.type = "number"; n.min = 0; n.max = 5; n.step = 0.5; n.placeholder = "/5";
+      inputs.push(n); r.appendChild(l); r.appendChild(n); f.appendChild(r);
+    });
+    function line(label){ var r=document.createElement("div"); r.className="g2-score"; var l=document.createElement("div"); l.textContent=label;
+      var n=document.createElement("input"); n.type="number"; n.min=0; n.max=20; n.step=0.5; n.placeholder="/20"; r.appendChild(l); r.appendChild(n); f.appendChild(r); return n; }
+    var att = line("Assaut attaque"), def = line("Assaut défense");
+    var tot = document.createElement("p"); tot.className = "g2-total"; f.appendChild(tot);
+    var btn = document.createElement("button"); btn.className = "g2-btn main"; btn.textContent = "Enregistrer le test"; f.appendChild(btn);
+
+    function val(x, max){ var v = parseFloat(x.value); if(isNaN(v)) return 0; return Math.max(0, Math.min(max, v)); }
+    function compute(){
+      var t = inputs.reduce(function(a,x){ return a + val(x,5); }, 0);
+      var a = val(att,20) + val(def,20);
+      tot.textContent = "";
+      var s1 = document.createElement("span"); s1.className = cls(t); s1.textContent = "Techniques " + t + "/40";
+      var s2 = document.createElement("span"); s2.className = cls(a); s2.textContent = "Assauts " + a + "/40";
+      tot.appendChild(s1); tot.appendChild(document.createTextNode(" · ")); tot.appendChild(s2);
+      return {t:t, a:a};
+    }
+    f.addEventListener("input", compute); compute();
+    btn.addEventListener("click", function(){
+      var r = compute();
+      var scores = drawn.map(function(s, i){ return {code:s.code, note:val(inputs[i],5)}; });
+      var weak = scores.slice().sort(function(x,y){ return x.note - y.note; }).slice(0,3).map(function(s){ return s.code; });
+      hist.unshift({date:new Date().toISOString().slice(0,10), week:week, tech:r.t, att:val(att,20), def:val(def,20), weak:weak});
+      save("history", hist); renderHistory();
+      f.textContent = ""; var m = document.createElement("p"); m.className = "g2-muted";
+      m.textContent = "Test enregistré. Priorité des 2 prochaines semaines : " + weak.join(", ") + "."; f.appendChild(m);
+    });
+  }
+  $("#g2-drawtest").addEventListener("click", function(){
+    var drawn = [];
+    Object.keys(ATELIERS).forEach(function(k){
+      pick([0,1,2,3,4], 2).sort().forEach(function(i){ drawn.push({code:k+(i+1), text:series[k][i]}); });
+    });
+    renderTestForm(drawn);
+  });
+
+  function renderHistory(){
+    var h = $("#g2-history"); h.textContent = "";
+    if(!hist.length){ var p=document.createElement("p"); p.className="g2-muted"; p.textContent="Aucun test enregistré."; h.appendChild(p); return; }
+    var tb = document.createElement("table");
+    var head = document.createElement("tr");
+    ["Date","Tech.","Assauts","À retravailler",""].forEach(function(x){ var th=document.createElement("th"); th.textContent=x; head.appendChild(th); });
+    tb.appendChild(head);
+    hist.forEach(function(e, i){
+      var tr = document.createElement("tr");
+      var a = e.att + e.def;
+      var cells = [e.date + " (S" + e.week + ")", e.tech + "/40", a + "/40", (e.weak||[]).join(", ")];
+      cells.forEach(function(x, j){ var td=document.createElement("td"); td.textContent=x; if(j===1) td.className=cls(e.tech); if(j===2) td.className=cls(a); tr.appendChild(td); });
+      var td = document.createElement("td"); var del = document.createElement("button"); del.className="g2-btn"; del.textContent="✕";
+      del.addEventListener("click", function(){ hist.splice(i,1); save("history", hist); renderHistory(); });
+      td.appendChild(del); tr.appendChild(td); tb.appendChild(tr);
+    });
+    h.appendChild(tb);
+    var leg = document.createElement("p"); leg.className="g2-muted"; leg.textContent="Vert ≥ 30 · orange ≥ 24 (seuil) · rouge < 24"; h.appendChild(leg);
+  }
+
+  /* ---------- Vue Assauts ---------- */
+  $$("[data-drawtheme]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-drawtheme"), th = pick(THEMES[k],1)[0], out = $("#g2-theme-"+k);
+      out.textContent = ""; var t=document.createElement("div"); t.textContent = th[0];
+      var d=document.createElement("div"); d.className="g2-muted"; d.style.fontWeight="400"; d.textContent = th[1];
+      out.appendChild(t); out.appendChild(d);
+    });
+  });
+  (function(){
+    var c = $("#g2-themelist");
+    [["att","Thèmes d'attaque"],["def","Thèmes de défense"]].forEach(function(g){
+      var h=document.createElement("div"); h.className="g2-ttl"; h.style.marginTop="6px"; h.textContent=g[1]; c.appendChild(h);
+      var ul=document.createElement("ul");
+      THEMES[g[0]].forEach(function(t){ var li=document.createElement("li"); var b=document.createElement("b"); b.textContent=t[0]+" : "; li.appendChild(b); li.appendChild(document.createTextNode(t[1])); ul.appendChild(li); });
+      c.appendChild(ul);
+    });
+  })();
+
+  /* ---------- Réinitialisation ---------- */
+  twoStep($("#g2-resetall"), function(){
+    try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf(P)===0) localStorage.removeItem(k); }); }catch(e){}
+    checks = {}; notes = {}; hist = []; series = JSON.parse(JSON.stringify(DEFAULT_SERIES));
+    renderWeek(); renderSeries(); renderHistory();
+  });
+
+  renderWeek(); renderSeries(); renderHistory();
+})();
 </script>
 </body>
 </html>
