@@ -494,7 +494,7 @@ const CYCLES=[
  {id:'c5',accent:'var(--snow)',focus:'Dernier cycle : la force monte encore et tu fais le test 5 km chrono.'}
 ];
 const EF=["5 km","6 km","8 km","6 km","5 km"];
-const COTE=["8×40 s","10×40 s","6×60 s","5×40 s relâché",null];
+const COTE=["8 montées","10 montées","12 montées","6 montées relâché",null];
 const FARTLEK=[
  "5 km dont 6×1 min vite / 2 min facile",
  "6 km dont 8×1 min vite / 2 min facile",
@@ -544,7 +544,7 @@ function runSessions(c){
   const test=(c===4);
   const coteItems=test
     ?["~Échauffement 15 min facile + 4 lignes droites","🏁 <b>TEST 5 km chrono</b> · à fond, allure régulière · note ton temps","~5-10 min retour au calme"]
-    :["~15 min facile + gammes","🏃 <b>"+COTE[c]+"</b> en côte, vif · récup en descente en trottinant","~5-10 min retour au calme"];
+    :["~15 min facile + gammes","🏃 <b>"+COTE[c]+"</b> sur ta côte (~100 m), vif à la montée · récup en descente en trottinant","~5-10 min retour au calme"];
   return [
     {k:'run',t:'Run 1 — Endurance fondamentale',p:'base aérobie',i:["🏃 <b>"+EF[c]+"</b> à allure facile · tu peux tenir une conversation","~Si le souffle monte, tu ralentis"]},
     {k:'run',t:'Run 2 — '+(test?'TEST 5 km chrono':'Fractionné côte'),p:test?'test':'côte',i:coteItems},
