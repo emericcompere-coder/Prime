@@ -254,10 +254,10 @@
         <li>Tout à la maison : <b>pompes</b>, <b>tractions</b>, <b>squat</b>, avec gilet lesté (10 kg), 2 haltères (5 kg), élastiques et kettlebell (16 kg).</li>
         <li><b>Séance 1</b> — pompes (lourd) + squat (léger) + épaules</li>
         <li><b>Séance 2</b> — tractions (lourd) + pompes (léger) + épaules</li>
-        <li><b>Séance 3</b> — squat (lourd) + tractions (léger) + épaules</li>
+        <li><b>Séance 3</b> — squat (lourd) + tractions (léger) + <b>bras</b> (pas d'épaules, pour éviter l'accumulation de fatigue)</li>
         <li><b>Séance 4</b> — pompes (lourd) + squat (léger) + épaules</li>
         <li><b>Séance 5</b> — tractions (lourd) + pompes (léger) + épaules</li>
-        <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. <b>Les épaules sont présentes à chaque séance</b> : grosse dominance voulue pour prendre du volume.</li>
+        <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
       </ul></div>
       <div class="card" id="forceDescAccessories"><h4><span class="dot"></span>Les séries dégressives de fin de séance</h4><ul>
         <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie (corde), une seule série par charge.</li>
@@ -277,7 +277,8 @@
         <li><b>Tractions :</b> poids du corps → +5 kg (haltère) → +10 kg (gilet) → +10 kg → +15 kg (gilet + haltère), ton maximum actuel.</li>
         <li><b>Pompes :</b> poids du corps → +10 kg (gilet) → bande légère (~15 kg) → même bande → bande moyenne (~20 kg).</li>
         <li><b>Squat :</b> poids du corps → kettlebell 16 kg → kettlebell + gilet (~26 kg) → même combo → kettlebell + gilet + bande légère.</li>
-        <li><b>Léger :</b> 3×reps croissantes, poids du corps, repos 90 s. <b>Épaules :</b> développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes, à chaque séance.</li>
+        <li><b>Léger :</b> 3×reps croissantes, poids du corps, repos 90 s. <b>Épaules</b> (séances 1, 2, 4, 5) : développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes.</li>
+        <li><b>Bras</b> (séance 3, à la place des épaules) : extension triceps et curl biceps en série dégressive à l'échec, élastiques et kettlebell, charge qui baisse à chaque échec.</li>
         <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges/reps.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>La course : 3 séances</h4><ul>
@@ -573,10 +574,16 @@ function liftSessionBW(pos,c,lite){
       items.push('🏋️ '+NAMES_BW[k]+' <b>'+sets+'×'+reps+'</b> · léger, poids du corps · repos 90 s');
     }
   });
-  let ss=3;if(lite)ss-=1;
-  items.push('🏋️ Développé kettlebell 16 kg, bras alterné <b>'+ss+'×'+SHOULDER_PRESS_REPS[c]+'</b> · repos 90 s');
-  items.push('🏋️ Élévations latérales élastique <b>'+ss+'×'+LATERAL_RAISE_REPS[c]+'</b> · repos 60 s');
-  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT_BW[r.main[0][0]]+' + '+SHORT_BW[r.main[1][0]]+' + épaules',p:'force',i:items};
+  const armsDay=(pos===2);
+  if(armsDay){
+    items.push("💪 Extension triceps élastique — <b>série dégressive à l'échec</b> : bande forte → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
+    items.push("💪 Curl biceps kettlebell + élastique — <b>série dégressive à l'échec</b> : kettlebell 16 kg → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
+  }else{
+    let ss=3;if(lite)ss-=1;
+    items.push('🏋️ Développé kettlebell 16 kg, bras alterné <b>'+ss+'×'+SHOULDER_PRESS_REPS[c]+'</b> · repos 90 s');
+    items.push('🏋️ Élévations latérales élastique <b>'+ss+'×'+LATERAL_RAISE_REPS[c]+'</b> · repos 60 s');
+  }
+  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT_BW[r.main[0][0]]+' + '+SHORT_BW[r.main[1][0]]+(armsDay?' + bras':' + épaules'),p:'force',i:items};
 }
 function liftSession(pos,c,lite){
   const r=ROT[pos];
@@ -729,10 +736,10 @@ function initPhaseUI(){
   document.getElementById('progressionBW').style.display=bw?'':'none';
   const banner=document.getElementById('phaseBanner');
   if(bw){
-    banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Depuis le 1er janvier : tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales à chaque séance). Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
+    banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Depuis le 1er janvier : tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler). Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
   }else{
     const d=BW_CUTOVER,days=Math.ceil((d-new Date())/86400000);
-    banner.innerHTML='<h4><span class="dot"></span>🔥 À venir au 1er janvier</h4><p style="color:#CBD5DD;font-size:14px">Dans '+days+' jour'+(days>1?'s':'')+', la force bascule en callisthénie à la maison : pompes, tractions, squat (gilet, haltères, élastiques, kettlebell), avec une grosse dominance épaules à chaque séance. Le reste du programme ne change pas.</p>';
+    banner.innerHTML='<h4><span class="dot"></span>🔥 À venir au 1er janvier</h4><p style="color:#CBD5DD;font-size:14px">Dans '+days+' jour'+(days>1?'s':'')+', la force bascule en callisthénie à la maison : pompes, tractions, squat (gilet, haltères, élastiques, kettlebell), avec une grosse dominance épaules (4 séances sur 5, la 3ᵉ enchaîne un dégressif bras pour souffler). Le reste du programme ne change pas.</p>';
   }
 }
 initPhaseUI();
