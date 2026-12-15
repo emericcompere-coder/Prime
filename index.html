@@ -188,6 +188,55 @@
 #gat2-module .g2-bar{height:8px;background:var(--g2-line);border-radius:99px;overflow:hidden;margin-top:8px}
 #gat2-module .g2-bar>i{display:block;height:100%;background:var(--g2-silver)}
 </style>
+<style id="bep-style">
+#bep-module{--bg:var(--granite);--card:var(--granite2);--line:var(--granite3);--txt:var(--snow);--mut:var(--mist);--acc:var(--ice);--warn:#ff8a3d;--ok:#3ddc84;--mob:#c58cff;--zen:#5fd3b5;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--bg);
+  max-width:640px;margin:0 auto;padding:16px 14px 40px;line-height:1.45;font-size:15px;box-sizing:border-box}
+#bep-module *{box-sizing:border-box}
+#bep-module h1{font-size:22px;margin:4px 0 2px}
+#bep-module h2{font-size:17px;margin:0 0 8px}
+#bep-module h3{font-size:15px;margin:10px 0 4px}
+#bep-module p{margin:6px 0}
+#bep-module .sub{color:var(--mut);font-size:13px}
+#bep-module .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+#bep-module ul,#bep-module ol{margin:6px 0;padding-left:20px}
+#bep-module li{margin:3px 0}
+#bep-module .warn{border-color:var(--warn)}
+#bep-module .warn h2{color:var(--warn)}
+#bep-module .tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:6px}
+#bep-module .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:8px 13px;font-size:13px;cursor:pointer}
+#bep-module .tab.on{background:var(--c,var(--acc));border-color:var(--c,var(--acc));color:#fff}
+#bep-module .pane{display:none}
+#bep-module .pane.on{display:block}
+#bep-module .prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+#bep-module .fill{height:100%;width:0;transition:width .3s}
+#bep-module .pnum{font-size:12px;color:var(--mut)}
+#bep-module .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;background:#9aa3b233;color:var(--mut)}
+#bep-module .week{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card);overflow:hidden}
+#bep-module .whead{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;font-weight:700}
+#bep-module .whead small{font-weight:400;color:var(--mut);margin-left:6px}
+#bep-module .wcount{font-size:12px;color:var(--mut);font-weight:400}
+#bep-module .wbody{display:none;padding:0 14px 12px}
+#bep-module .week.open .wbody{display:block}
+#bep-module .item{padding:10px 0;border-top:1px solid var(--line)}
+#bep-module .itxt b{display:block;margin-bottom:2px}
+#bep-module .itxt span:not(.tag){font-size:13px;color:var(--mut);display:block}
+#bep-module .itxt b{display:inline}
+#bep-module .itxt span.tag+b{display:inline}
+#bep-module .boxes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#bep-module .chk{width:30px;height:30px;border:2px solid var(--mut);border-radius:8px;cursor:pointer;position:relative;flex:0 0 auto}
+#bep-module .chk.done{background:var(--ok);border-color:var(--ok)}
+#bep-module .chk.done::after{content:"";position:absolute;left:9px;top:3px;width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#bep-module textarea,#bep-module input{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+#bep-module textarea{min-height:52px;margin-top:8px}
+#bep-module table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+#bep-module th,#bep-module td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#bep-module th{color:var(--mut);font-weight:600}
+#bep-module .tgrid{display:grid;gap:6px;align-items:center;margin:8px 0}
+#bep-module .tgrid label{font-size:13px}
+#bep-module .thead{font-size:12px;color:var(--mut)}
+#bep-module .reset{margin-top:14px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+</style>
 </head>
 <body>
 <div class="topo" aria-hidden="true">
@@ -229,6 +278,7 @@
   <button class="tab" data-sec="c4" data-b="c4">Cycle 4 · allégé</button>
   <button class="tab" data-sec="c5" data-b="c5">Cycle 5 · test</button>
   <button class="tab" data-sec="gat2">GAT 2</button>
+  <button class="tab" data-sec="bienetre">Souffle & Mobilité</button>
 </div></nav>
 <main class="wrap">
   <section id="sec-over" class="on">
@@ -471,6 +521,14 @@
     </div>
     <button class="g2-btn" id="g2-resetall" style="margin-top:4px">Effacer toutes les données GAT 2</button>
   </div>
+</div>
+  </section>
+  <section id="sec-bienetre">
+<div id="bep-module">
+<h1>🫁 Souffle &amp; Mobilité</h1>
+<div class="sub">Programme Prime · à partir de janvier · hypoxie, mobilité GAT 2, étirements, respiration</div>
+<div class="tabs" id="bep-tabs"></div>
+<div id="bep-panes"></div>
 </div>
   </section>
   <footer>Programme Prime · Emeric — 5 cycles en boucle. Les kilos sont des cibles : tu notes ce que tu fais, tu montes quand c'est propre.</footer>
@@ -721,10 +779,14 @@ document.getElementById('exportCopyBtn').addEventListener('click',()=>{
 });
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showTab(t.dataset.sec);});
 document.querySelector('main').addEventListener('click',e=>{
+  if(e.target.closest('#bep-module,#gat2-module'))return;
   const c=e.target.closest('.chk');if(c){toggle(c);return;}
   const nb=e.target.closest('.nextc');if(nb)showTab(nb.dataset.next);
 });
-document.querySelector('main').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){const c=e.target.closest('.chk');if(c){e.preventDefault();toggle(c);}}});
+document.querySelector('main').addEventListener('keydown',e=>{
+  if(e.target.closest('#bep-module,#gat2-module'))return;
+  if(e.key===' '||e.key==='Enter'){const c=e.target.closest('.chk');if(c){e.preventDefault();toggle(c);}}
+});
 document.querySelector('main').addEventListener('input',e=>{const inp=e.target.closest('.loginp');if(!inp)return;const k=inp.dataset.log,v=inp.value.trim();if(v)store.mem[k]=inp.value;else delete store.mem[k];store.save();});
 function initPhaseUI(){
   const bw=isBWPhase();
@@ -745,6 +807,12 @@ function initPhaseUI(){
 initPhaseUI();
 store.load();
 CYCLES.forEach(renderCycle);
+function syncBepTabsTop(){
+  const navEl=document.querySelector('nav'),bepTabs=document.querySelector('#bep-module .tabs');
+  if(navEl&&bepTabs)bepTabs.style.top=navEl.offsetHeight+'px';
+}
+syncBepTabsTop();
+window.addEventListener('resize',syncBepTabsTop);
 </script>
 <script id="gat2-script">
 (function(){
@@ -1033,6 +1101,221 @@ CYCLES.forEach(renderCycle);
   });
 
   renderWeek(); renderSeries(); renderHistory();
+})();
+</script>
+<script id="bep-script">
+(function(){
+var root=document.getElementById('bep-module'); if(!root) return;
+var KEY='prime_bienetre_v1', mem={};
+try{ mem=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ mem={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
+function ul(a){ return '<ul><li>'+a.join('</li><li>')+'</li></ul>'; }
+function ol(a){ return '<ol><li>'+a.join('</li><li>')+'</li></ol>'; }
+function card(t,body,cls){ return '<div class="card'+(cls?' '+cls:'')+'"><h2>'+t+'</h2>'+body+'</div>'; }
+function tbl(head,rows){ return '<table><tr><th>'+head.join('</th><th>')+'</th></tr>'+rows.map(function(r){return '<tr><td>'+r.join('</td><td>')+'</td></tr>';}).join('')+'</table>'; }
+function it(tag,title,txt,n){ return {tag:tag,t:title,x:txt,n:n||1}; }
+
+/* ================= 1. HYPOXIE ================= */
+var CO2a='8 apnées après expiration normale. Durée de chaque apnée = moitié de ton T1. Récup : 45, 40, 35, 30, 25, 20, 15, 15 s.';
+var CO2b=CO2a.replace('moitié de ton T1','60 % de ton T1');
+var hyp={id:'hyp',label:'Hypoxie',color:'var(--acc)',
+intro:
+ card('Fiche résumé',ul([
+  '<b>Objectif 1 :</b> mieux tolérer le CO2 sous effort.',
+  '<b>Objectif 2 :</b> mieux répéter les efforts intenses (sprints, rounds).',
+  '<b>Objectif 3 :</b> rester calme et lucide quand l\'air manque.',
+  '<b>Ne remplace pas :</b> la VO2 max se travaille dans tes runs Prime.',
+  '<b>Durée :</b> 8 semaines.',
+  '<b>Volume :</b> 2 séances intenses en apnée par semaine, pas plus.']))+
+ card('Les 3 éléments',
+  '<p><span class="tag">A</span><b>Finisher apnée</b> · fin de séance haut du corps ou street workout · 8 min.</p>'+
+  '<p><span class="tag">B</span><b>Sprints en apnée</b> · fin du Run 1 uniquement · 8 min.</p>'+
+  '<p><span class="tag">C</span><b>Table CO2</b> · assis ou allongé, n\'importe quel jour · 8 min.</p>')+
+ card('Technique : apnée poumons à moitié vides',ol([
+  'Inspire normalement.','Expire normalement, sans vider à fond.','Bloque ta respiration.',
+  'Lance l\'effort tout de suite.','À la fin, expire le peu d\'air restant.','Respire librement pendant toute la récup.'])+
+  '<p>Visage et mâchoire relâchés. Ne pousse pas comme sur une charge lourde.</p>')+
+ card('Placement',ul([
+  'Jamais pendant le Run 2 (côtes) ni le Run 3 (piste).',
+  '24 h entre B et une séance de piste ou de côtes.',
+  'Pas d\'A ni de B la veille d\'un test chrono, d\'un passage de grade ou d\'une compétition.',
+  'Semaine de chantier très lourde : garde C, saute A ou B.'])),
+weeks:[
+ {t:'S1',b:'Installation',i:[it('T','Tests de départ','T1 et T2 (section Tests en bas).'),
+   it('A','Pompes en apnée · 2 × 6','6 s d\'effort, 30 s de récup. 2 min entre les séries.'),
+   it('B','Sprints en apnée · 2 × 6','6 s de sprint, 24 s de récup en marchant. 3 min entre les séries.'),
+   it('C','Table CO2',CO2a,2)]},
+ {t:'S2',b:'Installation',i:[it('A','Burpees sans saut en apnée · 2 × 6','6 s d\'effort, 30 s de récup.'),
+   it('B','Sprints en apnée · 2 × 6','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
+ {t:'S3',b:'Montée',i:[it('A','Pompes en apnée · 3 × 6','7 s d\'effort, 27 s de récup.'),
+   it('B','Sprints en apnée · 2 × 8','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
+ {t:'S4',b:'Montée',i:[it('A','Burpees sans saut en apnée · 3 × 6','7 s d\'effort, 27 s de récup.'),
+   it('B','Sprints en apnée · 3 × 6','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
+ {t:'S5',b:'Décharge',i:[it('A','Mountain climbers en apnée · 1 × 6','6 s d\'effort, 30 s de récup. Facile.'),
+   it('B','Sprints en apnée · 1 × 6','Facile.'),it('C','Table CO2',CO2a,1)]},
+ {t:'S6',b:'Développement',i:[it('A','Pompes en apnée · 3 × 8','8 s d\'effort, 24 s de récup.'),
+   it('B','Sprints en apnée · 3 × 8','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2b,2)]},
+ {t:'S7',b:'Développement',i:[it('A','Burpees sans saut en apnée · 3 × 8','8 s d\'effort, 24 s de récup.'),
+   it('B','Sprints en apnée · 3 × 8','7 s de sprint, 23 s de récup.'),it('C','Table CO2',CO2b,2)]},
+ {t:'S8',b:'Bilan',i:[it('T','Tests de bilan','T1 et T2, mêmes conditions qu\'en S1.'),
+   it('B','Sprints en apnée · 1 × 6 (optionnel)','Pour garder le geste.'),it('C','Table CO2',CO2b,1)]}
+],
+tests:{title:'Tests hypoxie',
+ desc:ul(['<b>T1 · CO2 :</b> assis, expire normalement, nez pincé, chrono jusqu\'à la première envie nette de respirer. Repères : &lt;20 s faible · 20–30 moyen · 30–40 bon · &gt;40 très bon.',
+  '<b>T2 · Pompes en apnée :</b> après expiration normale, max de pompes propres sur une apnée. Arrêt au premier vertige.']),
+ cols:['S1','S8'],rows:[['t1','T1 · CO2 (s)'],['t2','T2 · Pompes'],['c5','Chrono 5 km']]}
+};
+
+/* ================= 2. MOBILITÉ GAT 2 ================= */
+var mobP=[
+ {n:'Phase 1 · Ouvrir',w:'S1–S8',r:[
+  ['90/90 transitions','2 × 8','Buste droit, sans les mains si possible'],
+  ['Cossack squat','3 × 6 / côté','Talon au sol, appui sur un poteau si besoin'],
+  ['Grenouille (frog)','3 × 45 s','Bascule douce avant-arrière'],
+  ['Pancake assis','3 × 45 s','Dos long, on descend par les hanches'],
+  ['Couch stretch','2 × 60 s / côté','Fessier serré, bassin rentré'],
+  ['Genou-mur (cheville)','2 × 10 / côté','Talon collé au sol']]},
+ {n:'Phase 2 · Renforcer en amplitude',w:'S9–S16',r:[
+  ['90/90 lift-offs','3 × 5 / côté','Lever la jambe arrière sans bouger le buste'],
+  ['Cossack squat lesté','3 × 6 / côté','Kettlebell 8–12 kg en goblet'],
+  ['Contracter-relâcher adducteurs','3 tours / côté','6 s de contraction, puis relâcher et gagner'],
+  ['Contracter-relâcher ischios','3 tours / côté','Allongé, jambe tendue, sangle'],
+  ['Élévations jambe tendue debout','2 × 8 / côté','Avant et côté, sans élan'],
+  ['Genou-mur lesté','2 × 10 / côté','Poids léger sur le genou']]},
+ {n:'Phase 3 · Exprimer (spécifique GAT)',w:'S17–S24',r:[
+  ['Hip CARs debout','2 × 5 / côté','Cercle le plus grand possible, lent'],
+  ['Chambrés tenus','2 × 5 / côté','Fouetté, chassé, revers : 5 s en haut'],
+  ['Pancake actif','3 × 6','Lever les jambes du sol en position'],
+  ['Frappes lentes hautes','2 × 8 / côté','Fouetté figure au ralenti, contrôle'],
+  ['Grand écart progressif','3 × 45 s','Facial ou latéral, sans forcer'],
+  ['Cossack squat lesté','2 × 6 / côté','Entretien']]}
+];
+var mob={id:'mob',label:'Mobilité GAT 2',color:'var(--mob)',
+intro:
+ card('Fiche résumé',ul([
+  '<b>Objectif :</b> grosse mobilité de hanche pour frapper haut avec aisance au GAT 2.',
+  '<b>Bonus :</b> cheville plus souple, donc meilleur squat.',
+  '<b>Durée :</b> 24 semaines, calées jusqu\'au passage de grade.',
+  '<b>Volume :</b> échauffement GAT à chaque séance club + 2 séances Hanches de 20 min par semaine.']))+
+ card('Échauffement GAT · 5 min · avant chaque séance club',
+  tbl(['Exercice','Dosage'],[['Hip CARs','5 / côté'],['Balancés de jambe avant-arrière','10 / côté'],['Balancés de jambe latéraux','10 / côté'],['Cossack squat dynamique','6 / côté'],['Montées jambe tendue contrôlées','8 / côté']]))+
+ mobP.map(function(p){return card('Séance Hanches · '+p.n+' <span class="sub">'+p.w+'</span>',tbl(['Exercice','Dosage','Consigne'],p.r));}).join('')+
+ card('Règles',ul([
+  'Les 2 séances Hanches se font le soir, sur des jours sans club.',
+  'Jamais juste avant le Run 2 ou le Run 3.',
+  'Intensité d\'étirement : 6/10, jamais de douleur vive.',
+  'Douleur à l\'aine ou au genou : tu réduis l\'amplitude.'])),
+weeks:(function(){var a=[];for(var w=1;w<=24;w++){var ph=w<=8?0:w<=16?1:2,i=[];
+  if(w===1||w===8||w===16||w===24) i.push(it('T','Tests mobilité','Section Tests en bas.'));
+  i.push(it('É','Échauffement GAT','Avant chaque séance club (mardi, jeudi, samedi).',3));
+  i.push(it('H','Séance Hanches · '+mobP[ph].n.split(' · ')[1],'20 min, routine de la phase.',(w===8||w===16)?1:2));
+  a.push({t:'S'+w,b:mobP[ph].n.split(' · ')[1]+((w===8||w===16)?' · décharge':''),i:i});}return a;})(),
+tests:{title:'Tests mobilité',
+ desc:ul(['<b>Genou-mur :</b> distance max pied-mur en cm, genou touche le mur, talon au sol.',
+  '<b>Écart latéral :</b> distance sol-pubis en cm, jambes écartées au max.',
+  '<b>Hauteur de fouetté :</b> hauteur max contrôlée (ceinture, poitrine, épaule, tête).']),
+ cols:['S1','S8','S16','S24'],rows:[['kg','Genou-mur G (cm)'],['kd','Genou-mur D (cm)'],['ec','Écart (cm)'],['fo','Fouetté']]}
+};
+
+/* ================= 3. ÉTIREMENTS BIEN-ÊTRE ================= */
+var etir={id:'eti',label:'Étirements',color:'var(--ok)',
+intro:
+ card('Fiche résumé',ul([
+  '<b>Objectif :</b> relâcher le corps et mieux récupérer.',
+  '<b>Cible :</b> les zones tirées par la course, la boxe et le chantier.',
+  '<b>Quand :</b> le soir, 10 min, 5 fois par semaine.',
+  '<b>Bonus :</b> enchaîne avec la respiration pour une vraie routine du soir.']))+
+ card('Routine du soir · 10 min',tbl(['Étirement','Durée'],[
+  ['Respiration ventrale allongé','1 min'],['Posture de l\'enfant','60 s'],['Pigeon au sol','60 s / côté'],
+  ['Couch stretch (fléchisseurs de hanche)','45 s / côté'],['Ischios allongé avec sangle','45 s / côté'],
+  ['Mollets au mur','45 s / côté'],['Open book (haut du dos)','8 / côté'],
+  ['Avant-bras et poignets','30 s / sens'],['Nuque, inclinaison douce','30 s / côté']]))+
+ card('Règles',ul(['Intensité : 4 à 5 sur 10. C\'est un moment de détente.',
+  'Respire lentement par le nez, expire long.','Jamais d\'étirement statique long juste avant un sprint ou une séance piste.'])),
+weeks:(function(){var a=[];for(var w=1;w<=8;w++) a.push({t:'S'+w,b:'Routine du soir',i:[it('R','Routine du soir · 10 min','5 soirs dans la semaine.',5)]});return a;})(),
+tests:null
+};
+
+/* ================= 4. RESPIRATION & MÉDITATION ================= */
+var resP=[
+ ['S1–S2','Cohérence cardiaque','3 min de respiration ventrale, puis 5 min à 5 s d\'inspiration / 5 s d\'expiration.'],
+ ['S3–S4','Expiration longue','8 min : inspire 4 s, expire 6 s. Passe à 4 s / 8 s quand c\'est facile.'],
+ ['S5–S6','Respiration carrée','6 min à 4-4-4-4 (inspire, bloque, expire, bloque), puis 5-5-5-5. Finir par 3 min de silence.'],
+ ['S7–S8','Scan corporel','10 min allongé : tu passes ton attention des pieds à la tête, respiration nasale lente.']
+];
+var res={id:'res',label:'Respiration',color:'var(--zen)',
+intro:
+ card('Fiche résumé',ul([
+  '<b>Objectif 1 :</b> bien-être, calme, meilleur sommeil.',
+  '<b>Objectif 2 :</b> aisance respiratoire à l\'effort.',
+  '<b>Durée :</b> cycle de 8 semaines, à relancer en boucle.',
+  '<b>Volume :</b> 10 min par jour, 6 jours sur 7. Matin au réveil ou soir après les étirements.']))+
+ card('Les 4 étapes',tbl(['Semaines','Pratique','Protocole'],resP))+
+ card('Aisance à l\'effort',ul([
+  '<b>Run 1 en respiration nasale :</b> les 20 premières minutes, bouche fermée. Ralentis si besoin.',
+  '<b>Soupir physiologique :</b> 2 inspirations par le nez, puis une longue expiration par la bouche. 3 fois. À utiliser en cas de stress ou entre deux rounds.',
+  '<b>Avant le GAT 2 :</b> 3 min de cohérence cardiaque juste avant de passer.']))+
+ card('⚠️ Sécurité',ul(['Pas d\'hyperventilation volontaire suivie d\'apnée.','Jamais d\'exercice respiratoire dans l\'eau ni en conduisant.',
+  'Tête qui tourne : tu reprends une respiration normale.']),'warn'),
+weeks:(function(){var a=[];for(var w=1;w<=8;w++){var p=resP[Math.floor((w-1)/2)];
+  a.push({t:'S'+w,b:p[1],i:[it('M',p[1]+' · 10 min',p[2],6),it('N','Run 1 en respiration nasale','20 premières minutes, bouche fermée.')]});}return a;})(),
+tests:{title:'Test respiration',
+ desc:ul(['<b>Fréquence respiratoire au repos :</b> nombre de respirations en 1 min, assis, sans y penser. Une baisse = plus d\'aisance.',
+  '<b>Ressenti du sommeil :</b> note sur 10.']),
+ cols:['S1','S8'],rows:[['fr','Respirations / min'],['so','Sommeil /10']]}
+};
+
+var S=[hyp,mob,etir,res];
+
+/* ================= RENDU ================= */
+var tabs=root.querySelector('#bep-tabs'), panes=root.querySelector('#bep-panes');
+S.forEach(function(s,si){
+  var b=document.createElement('button'); b.className='tab'+(si===0?' on':''); b.textContent=s.label; b.dataset.p=s.id; b.style.setProperty('--c',s.color); tabs.appendChild(b);
+  var p=document.createElement('div'); p.className='pane'+(si===0?' on':''); p.id='bep-'+s.id;
+  var h='<div class="card"><h2>Progression</h2><div class="prog"><div class="fill" style="background:'+s.color+'"></div></div><div class="pnum"></div></div>'+s.intro;
+  s.weeks.forEach(function(w,wi){
+    h+='<div class="week'+(wi===0?' open':'')+'"><div class="whead"><span>'+w.t+'<small>'+w.b+'</small></span><span class="wcount"></span></div><div class="wbody">';
+    w.i.forEach(function(x,ii){
+      h+='<div class="item"><div class="itxt"><span class="tag">'+x.tag+'</span><b>'+x.t+'</b><span>'+x.x+'</span></div><div class="boxes">';
+      for(var k=0;k<x.n;k++){var id=s.id+'_w'+wi+'_i'+ii+'_'+k, d=!!mem[id];
+        h+='<div class="chk'+(d?' done':'')+'" data-id="'+id+'" role="checkbox" tabindex="0" aria-checked="'+d+'"></div>';}
+      h+='</div></div>';
+    });
+    h+='<textarea data-k="'+s.id+'_note'+wi+'" placeholder="Notes '+w.t+' : ressenti, sensations…"></textarea></div></div>';
+  });
+  if(s.tests){var c=s.tests.cols, g='grid-template-columns:1.4fr repeat('+c.length+',1fr)';
+    h+='<div class="card"><h2>'+s.tests.title+'</h2>'+s.tests.desc+'<div class="tgrid thead" style="'+g+'"><span></span><span>'+c.join('</span><span>')+'</span></div>';
+    s.tests.rows.forEach(function(r){h+='<div class="tgrid" style="'+g+'"><label>'+r[1]+'</label>';
+      c.forEach(function(col){h+='<input data-k="'+s.id+'_t_'+r[0]+'_'+col+'">';});h+='</div>';});
+    h+='<textarea data-k="'+s.id+'_tnote" placeholder="Remarques sur les tests…"></textarea></div>';}
+  h+='<button class="reset" data-s="'+s.id+'">Tout décocher ('+s.label+')</button>';
+  p.innerHTML=h; panes.appendChild(p);
+});
+
+function refresh(){
+  S.forEach(function(s){var p=root.querySelector('#bep-'+s.id), all=p.querySelectorAll('.chk').length, dn=p.querySelectorAll('.chk.done').length;
+    p.querySelector('.fill').style.width=(all?Math.round(dn/all*100):0)+'%';
+    p.querySelector('.pnum').textContent=dn+' / '+all+' cases cochées';
+    p.querySelectorAll('.week').forEach(function(w){var a=w.querySelectorAll('.chk').length,d=w.querySelectorAll('.chk.done').length;
+      w.querySelector('.wcount').textContent=d+'/'+a+(d===a?' ✓':'');});
+  });
+}
+function toggle(c){var on=!c.classList.contains('done');c.classList.toggle('done',on);c.setAttribute('aria-checked',on);
+  if(on) mem[c.dataset.id]=1; else delete mem[c.dataset.id]; save(); refresh();}
+root.addEventListener('click',function(e){
+  var c=e.target.closest('.chk'); if(c){toggle(c);return;}
+  var h=e.target.closest('.whead'); if(h){h.parentNode.classList.toggle('open');return;}
+  var t=e.target.closest('.tab'); if(t){root.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    root.querySelectorAll('.pane').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on'); root.querySelector('#bep-'+t.dataset.p).classList.add('on'); return;}
+  var r=e.target.closest('.reset'); if(r){var pre=r.dataset.s+'_w';
+    Object.keys(mem).forEach(function(k){if(k.indexOf(pre)===0) delete mem[k];}); save();
+    root.querySelectorAll('#bep-'+r.dataset.s+' .chk').forEach(function(c){c.classList.remove('done');c.setAttribute('aria-checked',false);}); refresh();}
+});
+root.addEventListener('keydown',function(e){var c=e.target.closest('.chk'); if(c&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(c);}});
+root.querySelectorAll('[data-k]').forEach(function(f){var k='f_'+f.dataset.k; if(mem[k]) f.value=mem[k];
+  f.addEventListener('input',function(){mem[k]=f.value;save();});});
+refresh();
 })();
 </script>
 </body>
