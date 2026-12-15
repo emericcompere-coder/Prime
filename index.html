@@ -302,12 +302,14 @@
       </ul></div>
       <div class="card" id="forceDescBW" style="display:none"><h4><span class="dot"></span>La force : 5 séances</h4><ul>
         <li>Tout à la maison : <b>pompes</b>, <b>tractions</b>, <b>squat</b>, avec gilet lesté (10 kg), 2 haltères (5 kg), élastiques et kettlebell (16 kg).</li>
-        <li><b>Séance 1</b> — pompes (lourd) + squat (léger) + épaules</li>
+        <li><b>Séance 1</b> — pompes (lourd) + squat (léger) + épaules + <b>finisher apnée</b></li>
         <li><b>Séance 2</b> — tractions (lourd) + pompes (léger) + épaules</li>
-        <li><b>Séance 3</b> — squat (lourd) + tractions (léger) + <b>bras</b> (pas d'épaules, pour éviter l'accumulation de fatigue)</li>
-        <li><b>Séance 4</b> — pompes (lourd) + squat (léger) + épaules</li>
+        <li><b>Séance 3</b> — squat (lourd) + tractions (léger) + <b>bras</b> (pas d'épaules, pour éviter l'accumulation de fatigue) + <b>table CO2</b></li>
+        <li><b>Séance 4</b> — pompes (lourd) + squat (léger) + épaules + <b>finisher apnée</b></li>
         <li><b>Séance 5</b> — tractions (lourd) + pompes (léger) + épaules</li>
+        <li><b>Run 1</b> — endurance + <b>sprints en apnée</b> en fin de séance</li>
         <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
+        <li>L'hypoxie est directement intégrée au programme (pas dans un module à part) : finisher apnée aux séances 1 et 4, table CO2 en séance 3, sprints en apnée en fin de Run 1. Progression sur les 5 cycles, pic au cycle 3, allégé au cycle 4, test au cycle 1 (baseline) et au cycle 5 (retest).</li>
       </ul></div>
       <div class="card" id="forceDescAccessories"><h4><span class="dot"></span>Les séries dégressives de fin de séance</h4><ul>
         <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie (corde), une seule série par charge.</li>
@@ -526,7 +528,7 @@
   <section id="sec-bienetre">
 <div id="bep-module">
 <h1>🫁 Souffle &amp; Mobilité</h1>
-<div class="sub">Programme Prime · à partir de janvier · hypoxie, mobilité GAT 2, étirements, respiration</div>
+<div class="sub">Programme Prime · à partir de janvier · mobilité GAT 2, étirements, respiration</div>
 <div class="tabs" id="bep-tabs"></div>
 <div id="bep-panes"></div>
 </div>
@@ -608,6 +610,16 @@ const LOAD_BW={
 const REPS_BW={push:[12,14,16,18,20],pull:[6,7,8,9,10],squat:[15,18,21,24,27]};
 const SHOULDER_PRESS_REPS=[8,10,12,14,16];
 const LATERAL_RAISE_REPS=[12,14,16,18,20];
+const HYP_A=[
+ {sets:2,reps:6,work:6,rec:30},
+ {sets:3,reps:6,work:7,rec:27},
+ {sets:3,reps:8,work:8,rec:24},
+ {sets:1,reps:6,work:6,rec:30},
+ {sets:3,reps:8,work:8,rec:24}
+];
+const HYP_B=[{sets:2,reps:6},{sets:2,reps:8},{sets:3,reps:8},{sets:1,reps:6},{sets:1,reps:6}];
+const HYP_CO2=['moitié de ton T1','moitié de ton T1','60 % de ton T1','60 % de ton T1','60 % de ton T1'];
+const HYP_CO2_TOURS=[2,2,2,1,1];
 const ROT_BW=[
  {main:[['push','h'],['squat','v']]},
  {main:[['pull','h'],['push','v']]},
@@ -636,10 +648,18 @@ function liftSessionBW(pos,c,lite){
   if(armsDay){
     items.push("💪 Extension triceps élastique — <b>série dégressive à l'échec</b> : bande forte → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
     items.push("💪 Curl biceps kettlebell + élastique — <b>série dégressive à l'échec</b> : kettlebell 16 kg → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
+    const tours=HYP_CO2_TOURS[c];
+    items.push('🫁 Table CO2 · <b>'+tours+' tour'+(tours>1?'s':'')+' de 8 apnées</b>, après expiration normale, durée = '+HYP_CO2[c]+' · récup : 45, 40, 35, 30, 25, 20, 15, 15 s');
   }else{
     let ss=3;if(lite)ss-=1;
     items.push('🏋️ Développé kettlebell 16 kg, bras alterné <b>'+ss+'×'+SHOULDER_PRESS_REPS[c]+'</b> · repos 90 s');
     items.push('🏋️ Élévations latérales élastique <b>'+ss+'×'+LATERAL_RAISE_REPS[c]+'</b> · repos 60 s');
+  }
+  if(pos===0||pos===3){
+    const h=HYP_A[c],mv=pos===0?'Pompes en apnée':'Burpees sans saut en apnée';
+    if(pos===0&&c===0)items.push("~Test hypoxie (optionnel) : T1 (CO2, secondes avant la première envie nette de respirer) et T2 (max de pompes propres sur une apnée). Note tes résultats pour comparer au cycle 5.");
+    items.push('🫁 Finisher apnée : '+mv+' <b>'+h.sets+'×'+h.reps+'</b> · '+h.work+' s d\'effort, '+h.rec+' s de récup entre les séries, apnée poumons à moitié vides');
+    if(pos===0&&c===4)items.push("~Retest hypoxie : refais T1 et T2 dans les mêmes conditions qu'au cycle 1, et compare.");
   }
   return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT_BW[r.main[0][0]]+' + '+SHORT_BW[r.main[1][0]]+(armsDay?' + bras':' + épaules'),p:'force',i:items};
 }
@@ -664,13 +684,18 @@ function liftSession(pos,c,lite){
   if(r.bi)items.push("💪 Curl biceps marteau poulie basse (corde) — <b>série dégressive à l'échec</b> : même principe, tu baisses la charge à chaque échec jusqu'au bout");
   return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT[r.main[0][0]]+' + '+(r.main[1]?SHORT[r.main[1][0]]:'dips'),p:'force',i:items};
 }
-function runSessions(c){
+function runSessions(c,bw){
   const test=(c===4);
   const coteItems=test
     ?["~Échauffement 15 min facile + 4 lignes droites","🏁 <b>TEST 5 km chrono</b> · à fond, allure régulière · note ton temps","~5-10 min retour au calme"]
     :["~15 min facile + gammes","🏃 <b>"+COTE[c]+"</b> sur ta côte (~100 m), vif à la montée · récup en descente en trottinant","~5-10 min retour au calme"];
+  const run1Items=["🏃 <b>"+EF[c]+"</b> à allure facile · tu peux tenir une conversation","~Si le souffle monte, tu ralentis"];
+  if(bw){
+    const h=HYP_B[c];
+    run1Items.push('🫁 Finisher apnée : sprints en apnée <b>'+h.sets+'×'+h.reps+'</b> · 6 s de sprint, 24 s de récup en marchant, apnée poumons à moitié vides');
+  }
   return [
-    {k:'run',t:'Run 1 — Endurance fondamentale',p:'base aérobie',i:["🏃 <b>"+EF[c]+"</b> à allure facile · tu peux tenir une conversation","~Si le souffle monte, tu ralentis"]},
+    {k:'run',t:'Run 1 — Endurance fondamentale'+(bw?' + apnée':''),p:'base aérobie',i:run1Items},
     {k:'run',t:'Run 2 — '+(test?'TEST 5 km chrono':'Fractionné côte'),p:test?'test':'côte',i:coteItems},
     {k:'run',t:'Run 3 — Fartlek',p:'fartlek',i:["~15 min facile pour se mettre en jambes","🏃 <b>"+FARTLEK[c]+"</b>","~5-10 min retour au calme"]}
   ];
@@ -704,7 +729,7 @@ function renderCycle(cy,ci){
     addSession(sec,sess,(bw?'bw-':'')+cy.id+'-f'+(pos+1));
   }
   sec.appendChild(el('div','grp','Course · 3 séances'));
-  runSessions(ci).forEach(function(s,j){addSession(sec,s,cy.id+'-r'+(j+1));});
+  runSessions(ci,bw).forEach(function(s,j){addSession(sec,s,cy.id+'-r'+(j+1));});
   if(ci<CYCLES.length-1){
     const nb=el('button','nextc','Cycle suivant →');nb.dataset.next=CYCLES[ci+1].id;sec.appendChild(nb);
   }else{
@@ -754,7 +779,7 @@ function exportData(){
       const sess=bw?liftSessionBW(pos,ci,!!cy.lite):liftSession(pos,ci,!!cy.lite);
       lines.push(fmtSession(sess,id));
     }
-    runSessions(ci).forEach(function(s,j){
+    runSessions(ci,bw).forEach(function(s,j){
       lines.push(fmtSession(s,cy.id+'-r'+(j+1)));
     });
     lines.push('');
@@ -798,10 +823,10 @@ function initPhaseUI(){
   document.getElementById('progressionBW').style.display=bw?'':'none';
   const banner=document.getElementById('phaseBanner');
   if(bw){
-    banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Depuis le 1er janvier : tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler). Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
+    banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Depuis le 1er janvier : tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler). L\'<b>hypoxie</b> est intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1), plutôt que dans un module à part. Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
   }else{
     const d=BW_CUTOVER,days=Math.ceil((d-new Date())/86400000);
-    banner.innerHTML='<h4><span class="dot"></span>🔥 À venir au 1er janvier</h4><p style="color:#CBD5DD;font-size:14px">Dans '+days+' jour'+(days>1?'s':'')+', la force bascule en callisthénie à la maison : pompes, tractions, squat (gilet, haltères, élastiques, kettlebell), avec une grosse dominance épaules (4 séances sur 5, la 3ᵉ enchaîne un dégressif bras pour souffler). Le reste du programme ne change pas.</p>';
+    banner.innerHTML='<h4><span class="dot"></span>🔥 À venir au 1er janvier</h4><p style="color:#CBD5DD;font-size:14px">Dans '+days+' jour'+(days>1?'s':'')+', la force bascule en callisthénie à la maison : pompes, tractions, squat (gilet, haltères, élastiques, kettlebell), avec une grosse dominance épaules (4 séances sur 5, la 3ᵉ enchaîne un dégressif bras pour souffler) et de l\'hypoxie intégrée directement aux séances. Le reste du programme ne change pas.</p>';
   }
 }
 initPhaseUI();
@@ -1115,57 +1140,6 @@ function card(t,body,cls){ return '<div class="card'+(cls?' '+cls:'')+'"><h2>'+t
 function tbl(head,rows){ return '<table><tr><th>'+head.join('</th><th>')+'</th></tr>'+rows.map(function(r){return '<tr><td>'+r.join('</td><td>')+'</td></tr>';}).join('')+'</table>'; }
 function it(tag,title,txt,n){ return {tag:tag,t:title,x:txt,n:n||1}; }
 
-/* ================= 1. HYPOXIE ================= */
-var CO2a='8 apnées après expiration normale. Durée de chaque apnée = moitié de ton T1. Récup : 45, 40, 35, 30, 25, 20, 15, 15 s.';
-var CO2b=CO2a.replace('moitié de ton T1','60 % de ton T1');
-var hyp={id:'hyp',label:'Hypoxie',color:'var(--acc)',
-intro:
- card('Fiche résumé',ul([
-  '<b>Objectif 1 :</b> mieux tolérer le CO2 sous effort.',
-  '<b>Objectif 2 :</b> mieux répéter les efforts intenses (sprints, rounds).',
-  '<b>Objectif 3 :</b> rester calme et lucide quand l\'air manque.',
-  '<b>Ne remplace pas :</b> la VO2 max se travaille dans tes runs Prime.',
-  '<b>Durée :</b> 8 semaines.',
-  '<b>Volume :</b> 2 séances intenses en apnée par semaine, pas plus.']))+
- card('Les 3 éléments',
-  '<p><span class="tag">A</span><b>Finisher apnée</b> · fin de séance haut du corps ou street workout · 8 min.</p>'+
-  '<p><span class="tag">B</span><b>Sprints en apnée</b> · fin du Run 1 uniquement · 8 min.</p>'+
-  '<p><span class="tag">C</span><b>Table CO2</b> · assis ou allongé, n\'importe quel jour · 8 min.</p>')+
- card('Technique : apnée poumons à moitié vides',ol([
-  'Inspire normalement.','Expire normalement, sans vider à fond.','Bloque ta respiration.',
-  'Lance l\'effort tout de suite.','À la fin, expire le peu d\'air restant.','Respire librement pendant toute la récup.'])+
-  '<p>Visage et mâchoire relâchés. Ne pousse pas comme sur une charge lourde.</p>')+
- card('Placement',ul([
-  'Jamais pendant le Run 2 (côtes) ni le Run 3 (piste).',
-  '24 h entre B et une séance de piste ou de côtes.',
-  'Pas d\'A ni de B la veille d\'un test chrono, d\'un passage de grade ou d\'une compétition.',
-  'Semaine de chantier très lourde : garde C, saute A ou B.'])),
-weeks:[
- {t:'S1',b:'Installation',i:[it('T','Tests de départ','T1 et T2 (section Tests en bas).'),
-   it('A','Pompes en apnée · 2 × 6','6 s d\'effort, 30 s de récup. 2 min entre les séries.'),
-   it('B','Sprints en apnée · 2 × 6','6 s de sprint, 24 s de récup en marchant. 3 min entre les séries.'),
-   it('C','Table CO2',CO2a,2)]},
- {t:'S2',b:'Installation',i:[it('A','Burpees sans saut en apnée · 2 × 6','6 s d\'effort, 30 s de récup.'),
-   it('B','Sprints en apnée · 2 × 6','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
- {t:'S3',b:'Montée',i:[it('A','Pompes en apnée · 3 × 6','7 s d\'effort, 27 s de récup.'),
-   it('B','Sprints en apnée · 2 × 8','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
- {t:'S4',b:'Montée',i:[it('A','Burpees sans saut en apnée · 3 × 6','7 s d\'effort, 27 s de récup.'),
-   it('B','Sprints en apnée · 3 × 6','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2a,2)]},
- {t:'S5',b:'Décharge',i:[it('A','Mountain climbers en apnée · 1 × 6','6 s d\'effort, 30 s de récup. Facile.'),
-   it('B','Sprints en apnée · 1 × 6','Facile.'),it('C','Table CO2',CO2a,1)]},
- {t:'S6',b:'Développement',i:[it('A','Pompes en apnée · 3 × 8','8 s d\'effort, 24 s de récup.'),
-   it('B','Sprints en apnée · 3 × 8','6 s de sprint, 24 s de récup.'),it('C','Table CO2',CO2b,2)]},
- {t:'S7',b:'Développement',i:[it('A','Burpees sans saut en apnée · 3 × 8','8 s d\'effort, 24 s de récup.'),
-   it('B','Sprints en apnée · 3 × 8','7 s de sprint, 23 s de récup.'),it('C','Table CO2',CO2b,2)]},
- {t:'S8',b:'Bilan',i:[it('T','Tests de bilan','T1 et T2, mêmes conditions qu\'en S1.'),
-   it('B','Sprints en apnée · 1 × 6 (optionnel)','Pour garder le geste.'),it('C','Table CO2',CO2b,1)]}
-],
-tests:{title:'Tests hypoxie',
- desc:ul(['<b>T1 · CO2 :</b> assis, expire normalement, nez pincé, chrono jusqu\'à la première envie nette de respirer. Repères : &lt;20 s faible · 20–30 moyen · 30–40 bon · &gt;40 très bon.',
-  '<b>T2 · Pompes en apnée :</b> après expiration normale, max de pompes propres sur une apnée. Arrêt au premier vertige.']),
- cols:['S1','S8'],rows:[['t1','T1 · CO2 (s)'],['t2','T2 · Pompes'],['c5','Chrono 5 km']]}
-};
-
 /* ================= 2. MOBILITÉ GAT 2 ================= */
 var mobP=[
  {n:'Phase 1 · Ouvrir',w:'S1–S8',r:[
@@ -1265,7 +1239,7 @@ tests:{title:'Test respiration',
  cols:['S1','S8'],rows:[['fr','Respirations / min'],['so','Sommeil /10']]}
 };
 
-var S=[hyp,mob,etir,res];
+var S=[mob,etir,res];
 
 /* ================= RENDU ================= */
 var tabs=root.querySelector('#bep-tabs'), panes=root.querySelector('#bep-panes');
