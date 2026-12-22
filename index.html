@@ -327,10 +327,10 @@
       </ul></div>
       <div class="card" id="progressionBW" style="display:none"><h4><span class="dot"></span>Progression de la force (callisthénie)</h4><ul>
         <li><b>Objectif : le plus de répétitions possible.</b> Sur pompes, tractions et squat, chaque série (lourde comme légère) est en <b>AMRAP</b> — tu vas jusqu'au bout, tu notes ton chiffre. Ce n'est plus un nombre de reps fixé à l'avance : c'est ce chiffre qui doit progresser d'un cycle à l'autre.</li>
-        <li><b>Lourd :</b> 4× max reps, repos 2-3 min, charge qui monte avec ton matos : poids du corps → gilet (10 kg) → haltère(s) → kettlebell → élastique, selon l'exercice.</li>
-        <li><b>Tractions :</b> poids du corps → +5 kg (haltère) → +10 kg (gilet) → +10 kg → +15 kg (gilet + haltère), ton maximum actuel.</li>
-        <li><b>Pompes :</b> poids du corps → +10 kg (gilet) → bande légère (~15 kg) → même bande → bande moyenne (~20 kg).</li>
-        <li><b>Squat :</b> poids du corps → kettlebell 16 kg → kettlebell + gilet (~26 kg) → même combo → kettlebell + gilet + bande légère.</li>
+        <li><b>Lourd :</b> 4× max reps, repos 2-3 min, charge qui monte avec ton matos dès le cycle 1 : <b>gilet lesté (10 kg)</b> pour démarrer, puis élastique, kettlebell ou combo selon l'exercice.</li>
+        <li><b>Tractions :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → +15 kg (gilet + haltère) à partir du cycle 2, ton maximum actuel avec ton matos : tu restes à cette charge, la progression se fait ensuite sur les reps.</li>
+        <li><b>Pompes :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → bande légère (~15 kg) → bande moyenne (~20 kg) → même bande → bande 25-30 kg au cycle 5.</li>
+        <li><b>Squat :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → kettlebell 16 kg → kettlebell + gilet (~26 kg) → même combo → kettlebell + gilet + bande légère.</li>
         <li><b>Léger :</b> 3× max reps, poids du corps, repos 90 s. <b>Épaules</b> (séances 1, 2, 4, 5) : développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes (format inchangé).</li>
         <li><b>Bras</b> (séance 3, à la place des épaules) : extension triceps et curl biceps en série dégressive à l'échec, élastiques et kettlebell, charge qui baisse à chaque échec (format inchangé).</li>
         <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges.</li>
@@ -604,9 +604,9 @@ const isBWPhase=()=>true;
 const NAMES_BW={push:'Pompes',pull:'Tractions',squat:'Squat'};
 const SHORT_BW={push:'pompes',pull:'tractions',squat:'squat'};
 const LOAD_BW={
- push :['poids du corps','+10 kg (gilet)','bande légère (~15 kg)','bande légère (~15 kg)','bande moyenne (~20 kg)'],
- pull :['poids du corps','+5 kg (haltère)','+10 kg (gilet)','+10 kg (gilet)','+15 kg (gilet + haltère)'],
- squat:['poids du corps','kettlebell 16 kg','kettlebell + gilet (~26 kg)','kettlebell + gilet (~26 kg)','kettlebell + gilet + bande légère']
+ push :['+10 kg (gilet)','bande légère (~15 kg)','bande moyenne (~20 kg)','bande moyenne (~20 kg)','bande 25-30 kg'],
+ pull :['+10 kg (gilet)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)'],
+ squat:['+10 kg (gilet)','kettlebell 16 kg','kettlebell + gilet (~26 kg)','kettlebell + gilet (~26 kg)','kettlebell + gilet + bande légère']
 };
 const SHOULDER_PRESS_REPS=[8,10,12,14,16];
 const LATERAL_RAISE_REPS=[12,14,16,18,20];
