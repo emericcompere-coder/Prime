@@ -308,7 +308,7 @@
         <li><b>Séance 4</b> — pompes (lourd) + squat (léger) + épaules + <b>finisher apnée</b></li>
         <li><b>Séance 5</b> — tractions (lourd) + pompes (léger) + épaules</li>
         <li><b>Run 1</b> — endurance + <b>sprints en apnée</b> en fin de séance</li>
-        <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier, et chaque série est en <b>AMRAP</b> (autant de répétitions que possible) : tu notes ton chiffre, c'est lui qui progresse d'un cycle à l'autre. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
+        <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. La <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (à froid, ton chiffre de référence) ; les séries suivantes sont à un nombre fixe sous-maximal, pour ne pas cumuler la fatigue d'une série à l'autre. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
         <li><b>Swings kettlebell</b> à chaque séance, juste après les mouvements principaux : c'est le seul mouvement de chaîne postérieure (hanches, ischios, fessiers) du programme callisthénie, absent du reste de la rotation pompes/tractions/squat.</li>
         <li>L'hypoxie est directement intégrée au programme (pas dans un module à part) : finisher apnée aux séances 1 et 4, table CO2 en séance 3, sprints en apnée en fin de Run 1. Progression sur les 5 cycles, pic au cycle 3, allégé au cycle 4, test au cycle 1 (baseline) et au cycle 5 (retest).</li>
       </ul></div>
@@ -326,12 +326,12 @@
         <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges.</li>
       </ul></div>
       <div class="card" id="progressionBW" style="display:none"><h4><span class="dot"></span>Progression de la force (callisthénie)</h4><ul>
-        <li><b>Objectif : le plus de répétitions possible.</b> Sur pompes, tractions et squat, chaque série (lourde comme légère) est en <b>AMRAP</b> — tu vas jusqu'au bout, tu notes ton chiffre. Ce n'est plus un nombre de reps fixé à l'avance : c'est ce chiffre qui doit progresser d'un cycle à l'autre.</li>
-        <li><b>Lourd :</b> 4× max reps, repos 2-3 min, charge qui monte avec ton matos dès le cycle 1 : <b>gilet lesté (10 kg)</b> pour démarrer, puis élastique, kettlebell ou combo selon l'exercice.</li>
+        <li><b>Objectif : le plus de répétitions possible, sans cramer la série d'après.</b> Sur pompes, tractions et squat, seule la <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (à froid) — c'est ton chiffre de référence, celui qui doit progresser d'un cycle à l'autre. Les séries suivantes sont à un nombre fixe, sous-maximal (1-2 reps en réserve) : la fatigue ne s'accumule pas série après série, et le chiffre de suivi reste propre.</li>
+        <li><b>Lourd :</b> 1 série AMRAP + 3× fixe de 5 reps (cycle 4 allégé : 1 AMRAP + 2× fixe), repos 2-3 min, charge qui monte avec ton matos dès le cycle 1 : <b>gilet lesté (10 kg)</b> pour démarrer, puis élastique, kettlebell ou combo selon l'exercice.</li>
         <li><b>Tractions :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → +15 kg (gilet + haltère) à partir du cycle 2, ton maximum actuel avec ton matos : tu restes à cette charge, la progression se fait ensuite sur les reps.</li>
         <li><b>Pompes :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → bande légère (~15 kg) → bande moyenne (~20 kg) → même bande → bande 25-30 kg au cycle 5.</li>
         <li><b>Squat :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → kettlebell 16 kg → kettlebell + gilet (~26 kg) → même combo → kettlebell + gilet + bande légère.</li>
-        <li><b>Léger :</b> 3× max reps, poids du corps, repos 90 s. <b>Épaules</b> (séances 1, 2, 4, 5) : développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes (format inchangé).</li>
+        <li><b>Léger :</b> 1 série AMRAP + 2× fixe, poids du corps, repos 90 s. <b>Épaules</b> (séances 1, 2, 4, 5) : développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes (format inchangé).</li>
         <li><b>Bras</b> (séance 3, à la place des épaules) : extension triceps et curl biceps en série dégressive à l'échec, élastiques et kettlebell, charge qui baisse à chaque échec (format inchangé).</li>
         <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges.</li>
       </ul></div>
@@ -608,6 +608,7 @@ const LOAD_BW={
  pull :['+10 kg (gilet)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)'],
  squat:['+10 kg (gilet)','kettlebell 16 kg','kettlebell + gilet (~26 kg)','kettlebell + gilet (~26 kg)','kettlebell + gilet + bande légère']
 };
+const BACKOFF_REPS_BW={push:[10,12,14,16,18],pull:[5,6,7,8,9],squat:[12,14,17,20,22]};
 const SHOULDER_PRESS_REPS=[8,10,12,14,16];
 const LATERAL_RAISE_REPS=[12,14,16,18,20];
 const SWING_REPS=[15,18,20,22,25];
@@ -633,16 +634,17 @@ function liftSessionBW(pos,c,lite){
   const items=[];
   if(lite)items.push("~Cycle allégé : une série de moins par exercice, mêmes charges/reps");
   items.push("~Échauffement 5 min : mobilité épaules et hanches, quelques répétitions faciles pour se mettre en route");
-  items.push("~Pompes, tractions et squat sont en <b>AMRAP</b> (autant de répétitions que possible) sur chaque série : note ton chiffre à chaque série, c'est lui qui doit progresser d'un cycle à l'autre, pas la charge seule.");
+  items.push("~Pompes, tractions et squat : la <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (max de reps, à froid) — c'est ton chiffre de référence, note-le. Les séries suivantes sont à un nombre fixe, sous-maximal : tu t'arrêtes avant l'échec, 1-2 reps en réserve.");
   r.main.forEach(function(m){
     const k=m[0],mode=m[1];
     if(mode==='h'){
       let sets=4;if(lite)sets-=1;
       const load=LOAD_BW[k][c];
-      items.push('🏋️ '+NAMES_BW[k]+' <b>'+sets+'× max reps @ '+load+'</b> · lourd · repos 2-3 min');
+      items.push('🏋️ '+NAMES_BW[k]+' <b>1 série AMRAP @ '+load+'</b> (à froid) + <b>'+(sets-1)+'×5 @ '+load+'</b> · lourd · repos 2-3 min');
     }else{
       let sets=3;if(lite)sets-=1;
-      items.push('🏋️ '+NAMES_BW[k]+' <b>'+sets+'× max reps</b> · léger, poids du corps · repos 90 s');
+      const reps=BACKOFF_REPS_BW[k][c];
+      items.push('🏋️ '+NAMES_BW[k]+' <b>1 série AMRAP</b> (à froid) + <b>'+(sets-1)+'×'+reps+'</b>, poids du corps · léger · repos 90 s');
     }
   });
   let sw=3;if(lite)sw-=1;
@@ -825,7 +827,7 @@ function initPhaseUI(){
   document.getElementById('progressionBarbell').style.display=bw?'none':'';
   document.getElementById('progressionBW').style.display=bw?'':'none';
   const banner=document.getElementById('phaseBanner');
-  banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell. Sur ces 3 mouvements, chaque série est en <b>AMRAP</b> (le plus de répétitions possible) — note ton chiffre, c\'est lui qui progresse d\'un cycle à l\'autre. Le reste garde son format : <b>grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler) et <b>hypoxie</b> intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1). Cycles, course, cycle allégé, test 5 km — ne changent pas non plus.</p>';
+  banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell. Sur ces 3 mouvements, seule la <b>1ère série</b> est en <b>AMRAP</b> (max de reps, à froid) — note ton chiffre, c\'est lui qui progresse d\'un cycle à l\'autre. Les séries suivantes restent à un nombre fixe, sous-maximal, pour ne pas cumuler la fatigue. Le reste garde son format : <b>grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler) et <b>hypoxie</b> intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1). Cycles, course, cycle allégé, test 5 km — ne changent pas non plus.</p>';
 }
 initPhaseUI();
 store.load();
