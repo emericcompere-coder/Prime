@@ -309,6 +309,7 @@
         <li><b>Séance 5</b> — tractions (lourd) + pompes (léger) + épaules</li>
         <li><b>Run 1</b> — endurance + <b>sprints en apnée</b> en fin de séance</li>
         <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
+        <li><b>Swings kettlebell</b> à chaque séance, juste après les mouvements principaux : c'est le seul mouvement de chaîne postérieure (hanches, ischios, fessiers) du programme callisthénie, absent du reste de la rotation pompes/tractions/squat.</li>
         <li>L'hypoxie est directement intégrée au programme (pas dans un module à part) : finisher apnée aux séances 1 et 4, table CO2 en séance 3, sprints en apnée en fin de Run 1. Progression sur les 5 cycles, pic au cycle 3, allégé au cycle 4, test au cycle 1 (baseline) et au cycle 5 (retest).</li>
       </ul></div>
       <div class="card" id="forceDescAccessories"><h4><span class="dot"></span>Les séries dégressives de fin de séance</h4><ul>
@@ -598,8 +599,7 @@ const ROT=[
  {main:[['dl','h'],['ohp','v']],tri:1,bi:1},
  {main:[['bench','h']],dips:1,tri:0,bi:0}
 ];
-const BW_CUTOVER=new Date(2027,0,1);
-const isBWPhase=()=>new Date()>=BW_CUTOVER;
+const isBWPhase=()=>true;
 const NAMES_BW={push:'Pompes',pull:'Tractions',squat:'Squat'};
 const SHORT_BW={push:'pompes',pull:'tractions',squat:'squat'};
 const LOAD_BW={
@@ -610,6 +610,7 @@ const LOAD_BW={
 const REPS_BW={push:[12,14,16,18,20],pull:[6,7,8,9,10],squat:[15,18,21,24,27]};
 const SHOULDER_PRESS_REPS=[8,10,12,14,16];
 const LATERAL_RAISE_REPS=[12,14,16,18,20];
+const SWING_REPS=[15,18,20,22,25];
 const HYP_A=[
  {sets:2,reps:6,work:6,rec:30},
  {sets:3,reps:6,work:7,rec:27},
@@ -644,6 +645,8 @@ function liftSessionBW(pos,c,lite){
       items.push('🏋️ '+NAMES_BW[k]+' <b>'+sets+'×'+reps+'</b> · léger, poids du corps · repos 90 s');
     }
   });
+  let sw=3;if(lite)sw-=1;
+  items.push('🏋️ Swings kettlebell 16 kg <b>'+sw+'×'+SWING_REPS[c]+'</b> · chaîne postérieure, hip-hinge · repos 60 s');
   const armsDay=(pos===2);
   if(armsDay){
     items.push("💪 Extension triceps élastique — <b>série dégressive à l'échec</b> : bande forte → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
@@ -822,12 +825,7 @@ function initPhaseUI(){
   document.getElementById('progressionBarbell').style.display=bw?'none':'';
   document.getElementById('progressionBW').style.display=bw?'':'none';
   const banner=document.getElementById('phaseBanner');
-  if(bw){
-    banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Depuis le 1er janvier : tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler). L\'<b>hypoxie</b> est intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1), plutôt que dans un module à part. Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
-  }else{
-    const d=BW_CUTOVER,days=Math.ceil((d-new Date())/86400000);
-    banner.innerHTML='<h4><span class="dot"></span>🔥 À venir au 1er janvier</h4><p style="color:#CBD5DD;font-size:14px">Dans '+days+' jour'+(days>1?'s':'')+', la force bascule en callisthénie à la maison : pompes, tractions, squat (gilet, haltères, élastiques, kettlebell), avec une grosse dominance épaules (4 séances sur 5, la 3ᵉ enchaîne un dégressif bras pour souffler) et de l\'hypoxie intégrée directement aux séances. Le reste du programme ne change pas.</p>';
-  }
+  banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell — <b>avec une grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler). L\'<b>hypoxie</b> est intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1), plutôt que dans un module à part. Le reste — cycles, course, cycle allégé, test 5 km — ne change pas.</p>';
 }
 initPhaseUI();
 store.load();
