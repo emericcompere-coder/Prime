@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Programme Prime — cycles en boucle : 5 séances de force + 3 séances de course.">
+<meta name="description" content="Programme Prime — rotation 3 jours : marche/course/côte + pompes-tractions-squat au gilet lesté.">
 <meta name="theme-color" content="#161B21">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -247,15 +247,14 @@
 </div>
 <div class="wrap">
   <header>
-    <div class="eyebrow">5 cycles en boucle · force + course</div>
+    <div class="eyebrow">rotation 3 jours · gilet lesté</div>
     <h1>Programme <span class="thin">Prime</span></h1>
-    <p class="sub">Chaque cycle contient 5 séances de force et 3 séances de course. Tu les fais à ton rythme, sans jour imposé. Quand tout est coché, tu passes au cycle suivant. Tu notes ce que tu as fait quand tu veux.</p>
+    <p class="sub">Un cycle de 3 jours qui tourne en boucle : marche, course, côte — à chaque fois tu enchaînes direct avec pompes, tractions, squat. Le but final : chaîner le plus de répétitions possible, le plus facilement possible.</p>
     <div class="band">
-      <div class="seg" style="--sc:var(--c1)"><div class="cn">Force</div><div class="ct">5 séances</div><div class="cr" id="forceTileText">couché · tractions · squat · militaire · soulevé</div><div class="cd">la charge monte à chaque cycle</div></div>
-      <div class="seg" style="--sc:var(--c2)"><div class="cn">Course</div><div class="ct">3 séances</div><div class="cr">endurance · côte · fartlek</div><div class="cd">crescendo, test 5 km au cycle 5</div></div>
-      <div class="seg" style="--sc:var(--c3)"><div class="cn">Cycles</div><div class="ct">5 cycles</div><div class="cr">en boucle, à ton rythme</div><div class="cd">cycle 4 allégé</div></div>
+      <div class="seg" style="--sc:var(--c1)"><div class="cn">Rotation</div><div class="ct">3 jours</div><div class="cr">marche · course · côte</div><div class="cd">+ pompes · tractions · squat à chaque fois</div></div>
+      <div class="seg" style="--sc:var(--c2)"><div class="cn">Défi</div><div class="ct">365 jours</div><div class="cr" id="defiTileText">—</div><div class="cd" id="defiTileSub">1 pompe de plus chaque jour, du 1ᵉʳ janvier au 31 décembre</div></div>
+      <div class="seg" style="--sc:var(--c3)"><div class="cn">Objectif</div><div class="ct">Répétitions</div><div class="cr">le plus de reps, le plus facilement</div><div class="cd">tout au gilet lesté (10 kg)</div></div>
     </div>
-    <div class="card whytours" id="phaseBanner" style="margin-top:14px"></div>
     <button class="exportbtn" id="exportBtn">📋 Exporter mes données</button>
   </header>
 </div>
@@ -272,79 +271,40 @@
 </div>
 <nav><div class="navin" id="tabs">
   <button class="tab on" data-sec="over">Vue d'ensemble</button>
-  <button class="tab" data-sec="c1" data-b="c1">Cycle 1</button>
-  <button class="tab" data-sec="c2" data-b="c2">Cycle 2</button>
-  <button class="tab" data-sec="c3" data-b="c3">Cycle 3</button>
-  <button class="tab" data-sec="c4" data-b="c4">Cycle 4 · allégé</button>
-  <button class="tab" data-sec="c5" data-b="c5">Cycle 5 · test</button>
+  <button class="tab" data-sec="j1" data-b="c1">Jour 1 · marche</button>
+  <button class="tab" data-sec="j2" data-b="c2">Jour 2 · course</button>
+  <button class="tab" data-sec="j3" data-b="c3">Jour 3 · côte</button>
   <button class="tab" data-sec="gat2">GAT 2</button>
   <button class="tab" data-sec="bienetre">Souffle & Mobilité</button>
 </div></nav>
 <main class="wrap">
   <section id="sec-over" class="on">
-    <div class="sechead"><h2>La logique</h2><span class="tag">cycles en boucle</span></div>
+    <div class="sechead"><h2>La logique</h2><span class="tag">rotation 3 jours, à l'infini</span></div>
     <div class="accentbar" style="background:var(--ice)"></div>
     <div class="cards">
-      <div class="card"><h4><span class="dot"></span>Un cycle</h4><ul>
-        <li><b>5 séances de force</b>, toujours dans l'ordre : 1, 2, 3, 4, 5.</li>
-        <li><b>3 séances de course</b> : endurance, côte, fartlek.</li>
-        <li>Tu mélanges force et course comme ça t'arrange.</li>
-        <li>Évite le fartlek juste après une séance de jambes lourde.</li>
-        <li>Tout est coché : tu passes au cycle suivant.</li>
+      <div class="card"><h4><span class="dot"></span>Le cycle de 3 jours</h4><ul>
+        <li><b>Jour 1 — Marche</b> (30 min mini) <b>+ pompes/tractions/squat</b>.</li>
+        <li><b>Jour 2 — Course</b> endurance fondamentale <b>+ pompes/tractions/squat</b>.</li>
+        <li><b>Jour 3 — Côte</b> au gilet lesté <b>+ pompes/tractions/squat</b>.</li>
+        <li>Tu enchaînes direct la force en rentrant de marche/course/côte. Puis tu recommences au jour 1.</li>
+        <li><b>45 min à 1 h</b> par séance, 5h-6h du matin. Priorité absolue : pompes, tractions, squat. Les épaules sont en option en dessous, si le temps le permet.</li>
       </ul></div>
-      <div class="card" id="forceDescBarbell"><h4><span class="dot"></span>La force : 5 séances</h4><ul>
-        <li><b>Séance 1</b> — tractions (lourd) + développé couché (léger)</li>
-        <li><b>Séance 2</b> — squat (lourd) + tractions (léger)</li>
-        <li><b>Séance 3</b> — développé militaire (lourd) + squat (léger)</li>
-        <li><b>Séance 4</b> — soulevé de terre (lourd) + développé militaire (léger)</li>
-        <li><b>Séance 5</b> — développé couché (lourd) + dips. Rien d'autre : pas de jambes, pas de supersets.</li>
-        <li>L'exercice lourd passe toujours en premier. Le soulevé de terre n'est plus fait qu'en séance 4.</li>
+      <div class="card"><h4><span class="dot"></span>Pompes · tractions · squat, à chaque séance</h4><ul>
+        <li>Tout au <b>gilet lesté (10 kg)</b>, les 3 mouvements, tous les jours.</li>
+        <li><b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre) + des séries fixes sous-maximales (1-2 reps en réserve), pour ne pas cramer la série suivante.</li>
+        <li><b>Objectif final :</b> faire grimper ce chiffre AMRAP au fil des semaines, pour pouvoir un jour enchaîner un max de répétitions avec le plus de facilité possible — peu importe l'événement.</li>
+        <li>Physique visé : harmonieux, mais puissant ET endurant.</li>
       </ul></div>
-      <div class="card" id="forceDescBW" style="display:none"><h4><span class="dot"></span>La force : 5 séances</h4><ul>
-        <li>Tout à la maison : <b>pompes</b>, <b>tractions</b>, <b>squat</b>, avec gilet lesté (10 kg), 2 haltères (5 kg), élastiques et kettlebell (16 kg).</li>
-        <li><b>Séance 1</b> — pompes (lourd) + squat (léger) + épaules + <b>finisher apnée</b></li>
-        <li><b>Séance 2</b> — tractions (lourd) + pompes (léger) + épaules</li>
-        <li><b>Séance 3</b> — squat (lourd) + tractions (léger) + <b>bras</b> (pas d'épaules, pour éviter l'accumulation de fatigue) + <b>table CO2</b></li>
-        <li><b>Séance 4</b> — pompes (lourd) + squat (léger) + épaules + <b>finisher apnée</b></li>
-        <li><b>Séance 5</b> — tractions (lourd) + pompes (léger) + épaules</li>
-        <li><b>Run 1</b> — endurance + <b>sprints en apnée</b> en fin de séance</li>
-        <li>Pompes, tractions et squat passent 3 fois par cycle, l'exercice lourd toujours en premier. La <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (à froid, ton chiffre de référence) ; les séries suivantes sont à un nombre fixe sous-maximal, pour ne pas cumuler la fatigue d'une série à l'autre. Les épaules sont présentes sur 4 séances sur 5 ; la séance 3 les remplace par un gros dégressif bras (biceps + triceps, élastiques et kettlebell) pour souffler sur les épaules.</li>
-        <li><b>Swings kettlebell</b> à chaque séance, juste après les mouvements principaux : c'est le seul mouvement de chaîne postérieure (hanches, ischios, fessiers) du programme callisthénie, absent du reste de la rotation pompes/tractions/squat.</li>
-        <li>L'hypoxie est directement intégrée au programme (pas dans un module à part) : finisher apnée aux séances 1 et 4, table CO2 en séance 3, sprints en apnée en fin de Run 1. Progression sur les 5 cycles, pic au cycle 3, allégé au cycle 4, test au cycle 1 (baseline) et au cycle 5 (retest).</li>
+      <div class="card whytours" id="defiCard"><h4><span class="dot"></span>🎥 Défi 365 pompes</h4><p style="color:#CBD5DD;font-size:14px" id="defiCardText"></p></div>
+      <div class="card"><h4><span class="dot"></span>Marche · course · côte</h4><ul>
+        <li><b>Marche :</b> allure tranquille, 30 min minimum. Ça défoule la tête, ça brûle des calories, zéro impact.</li>
+        <li><b>Course (endurance fondamentale) :</b> allure facile, tu peux parler. Cardio de fond, bien-être, calories.</li>
+        <li><b>Côte au gilet lesté :</b> le jour qui pique. Vise à ajouter des montées au fil des semaines. Cardio de fou furieux.</li>
       </ul></div>
-      <div class="card" id="forceDescAccessories"><h4><span class="dot"></span>Les séries dégressives de fin de séance</h4><ul>
-        <li><b>Triceps</b> (séances 1, 3, 4) : extensions à la poulie (corde), une seule série par charge.</li>
-        <li><b>Biceps</b> (séances 1, 2, 4) : curl marteau à la poulie basse avec la corde, une seule série par charge.</li>
-        <li>Pas de nombre de reps fixé : tu charges, tu vas à l'échec, tu baisses la charge, tu repars à l'échec, et tu recommences jusqu'à ne plus pouvoir bouger la barre. À chaque séance.</li>
-        <li>Les séances 1 et 4 ont les deux. La séance 5 n'en a pas : les dips travaillent déjà les triceps.</li>
-      </ul></div>
-      <div class="card" id="progressionBarbell"><h4><span class="dot"></span>Progression de la force</h4><ul>
-        <li><b>Lourd :</b> 4×5 (soulevé 3×5), repos 2-3 min. <b>Léger :</b> 3×8, repos 90 s. <b>Dips :</b> 3×8, repos 90 s.</li>
-        <li>À chaque cycle : <b>+2,5 kg</b> sur le haut du corps, <b>+5 kg</b> sur le squat et le soulevé.</li>
-        <li>Toutes les reps sont propres : tu passes à la charge suivante. Sinon, tu répètes.</li>
-        <li>Deux séances ratées de suite sur un exercice : −10 %, puis tu repars.</li>
-        <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges.</li>
-      </ul></div>
-      <div class="card" id="progressionBW" style="display:none"><h4><span class="dot"></span>Progression de la force (callisthénie)</h4><ul>
-        <li><b>Objectif : le plus de répétitions possible, sans cramer la série d'après.</b> Sur pompes, tractions et squat, seule la <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (à froid) — c'est ton chiffre de référence, celui qui doit progresser d'un cycle à l'autre. Les séries suivantes sont à un nombre fixe, sous-maximal (1-2 reps en réserve) : la fatigue ne s'accumule pas série après série, et le chiffre de suivi reste propre.</li>
-        <li><b>Lourd :</b> 1 série AMRAP + 3× fixe de 5 reps (cycle 4 allégé : 1 AMRAP + 2× fixe), repos 2-3 min, charge qui monte avec ton matos dès le cycle 1 : <b>gilet lesté (10 kg)</b> pour démarrer, puis élastique, kettlebell ou combo selon l'exercice.</li>
-        <li><b>Tractions :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → +15 kg (gilet + haltère) à partir du cycle 2, ton maximum actuel avec ton matos : tu restes à cette charge, la progression se fait ensuite sur les reps.</li>
-        <li><b>Pompes :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → bande légère (~15 kg) → bande moyenne (~20 kg) → même bande → bande 25-30 kg au cycle 5.</li>
-        <li><b>Squat :</b> dès le cycle 1, <b>+10 kg (gilet)</b> → kettlebell 16 kg → kettlebell + gilet (~26 kg) → même combo → kettlebell + gilet + bande légère.</li>
-        <li><b>Léger :</b> 1 série AMRAP + 2× fixe, poids du corps, repos 90 s. <b>Épaules</b> (séances 1, 2, 4, 5) : développé kettlebell + élévations latérales élastique, 3 séries, reps croissantes (format inchangé).</li>
-        <li><b>Bras</b> (séance 3, à la place des épaules) : extension triceps et curl biceps en série dégressive à l'échec, élastiques et kettlebell, charge qui baisse à chaque échec (format inchangé).</li>
-        <li><b>Cycle 4 allégé :</b> une série de moins par exercice, mêmes charges.</li>
-      </ul></div>
-      <div class="card"><h4><span class="dot"></span>La course : 3 séances</h4><ul>
-        <li><b>Endurance fondamentale :</b> allure facile, tu peux parler. De 5 à 8 km.</li>
-        <li><b>Fractionné en côte :</b> force et puissance de course.</li>
-        <li><b>Fartlek :</b> course continue avec des changements de rythme, de 5 à 10 km.</li>
-        <li><b>Cycle 5 :</b> test 5 km chrono à la place de la côte. Ton temps sert de départ pour la suite.</li>
-      </ul></div>
-      <div class="card"><h4><span class="dot"></span>Ménager l'épaule</h4><ul>
-        <li>Échauffement 5 min avant chaque séance de force : rotation externe élastique + Y-T-W.</li>
-        <li>Militaire en haltères prise neutre si ça accroche, amplitude sans douleur.</li>
-        <li>Une douleur qui s'installe ou qui gêne la nuit : avis kiné ou médecin.</li>
+      <div class="card"><h4><span class="dot"></span>Épaules — en option</h4><ul>
+        <li>Toujours présentes, mais dans un encadré à part, <b>après</b> la séance principale.</li>
+        <li>Si t'as le temps : développé kettlebell + élévations latérales élastique.</li>
+        <li>Si t'as pas le temps : tu zappes, sans culpabiliser. La priorité, c'est pompes/tractions/squat.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>À côté</h4><ul>
         <li><b>🥊 Boxe</b> — au moins 2 séances par semaine, où tu veux.</li>
@@ -353,11 +313,9 @@
       </ul></div>
     </div>
   </section>
-  <section id="sec-c1"></section>
-  <section id="sec-c2"></section>
-  <section id="sec-c3"></section>
-  <section id="sec-c4"></section>
-  <section id="sec-c5"></section>
+  <section id="sec-j1"></section>
+  <section id="sec-j2"></section>
+  <section id="sec-j3"></section>
   <section id="sec-gat2">
 <div id="gat2-module">
   <h2>Gant d'Argent Technique 2</h2>
@@ -535,7 +493,7 @@
 <div id="bep-panes"></div>
 </div>
   </section>
-  <footer>Programme Prime · Emeric — 5 cycles en boucle. Les kilos sont des cibles : tu notes ce que tu fais, tu montes quand c'est propre.</footer>
+  <footer>Programme Prime · Emeric — rotation 3 jours en boucle, gilet lesté, défi 365 pompes. Tu notes ton AMRAP, il doit grimper.</footer>
 </main>
 <script>
 const KEY='prime_v6';
@@ -565,144 +523,45 @@ const store={mem:{},
   },
   save(){try{localStorage.setItem(KEY,JSON.stringify(this.mem));}catch(e){}}
 };
-const nf=n=>String(n).replace('.',',');
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CYCLES=[
- {id:'c1',accent:'var(--c1)',focus:'Tu poses la base. Tu notes tes vraies charges pour ajuster la suite.'},
- {id:'c2',accent:'var(--c2)',focus:'Les charges montent d’un cran et les séances de course s’allongent.'},
- {id:'c3',accent:'var(--c3)',focus:'Le cycle le plus chargé : tu montes encore, c’est le pic du programme.'},
- {id:'c4',accent:'var(--ice)',lite:true,focus:'Cycle allégé : une série de moins sur la force, course relâchée. Tu récupères pour repartir plus haut.'},
- {id:'c5',accent:'var(--snow)',focus:'Dernier cycle : la force monte encore et tu fais le test 5 km chrono.'}
+const DAYS=[
+ {id:'j1',accent:'var(--c1)',title:'Jour 1 — Marche + force',tag:'marche',focus:'Jour cool : tu marches, tu enchaînes la force derrière. Objectif : brûler des calories et te vider la tête.',
+  cardio:'🚶 Marche <b>30 min minimum</b>, rythme tranquille, tu sors du nez sans forcer'},
+ {id:'j2',accent:'var(--c2)',title:'Jour 2 — Course + force',tag:'course',focus:'Cardio de fond, allure facile : tu construis la machine et tu te sens bien dans ta tête.',
+  cardio:'🏃 Course — <b>endurance fondamentale</b>, 20 à 30 min, allure facile, tu peux tenir une conversation'},
+ {id:'j3',accent:'var(--c3)',title:'Jour 3 — Côte + force',tag:'côte',focus:'Le jour qui pique : fractionné en côte avec le gilet lesté. Cardio de fou furieux.',
+  cardio:"⛰️ Fractionné en côte <b>avec le gilet lesté (10 kg)</b> : monte le plus de fois possible en gardant une bonne forme, descends en marchant pour récupérer. Vise à ajouter des montées au fil des semaines"}
 ];
-const EF=["5 km","6 km","8 km","6 km","5 km"];
-const COTE=["8 montées","10 montées","12 montées","6 montées relâché",null];
-const FARTLEK=[
- "5 km dont 6×1 min vite / 2 min facile",
- "6 km dont 8×1 min vite / 2 min facile",
- "8 km dont 10×1 min vite / 90 s facile",
- "6 km relâché, quelques accélérations libres de 20-30 s",
- "10 km dont 10×1 min30 vite / 2 min facile"
-];
-const LOADS={
- bench:{h:[80,82.5,85,85,87.5],v:[70,72.5,75,77.5,80]},
- pull :{h:[10,12.5,15,15,17.5],v:[5,7.5,10,12.5,15]},
- squat:{h:[65,70,75,80,85],v:[55,60,65,70,75]},
- ohp  :{h:[50,52.5,55,57.5,60],v:[42.5,45,47.5,50,52.5]},
- dl   :{h:[105,110,115,120,125],v:[90,95,100,105,110]}
-};
-const NAMES={bench:'Développé couché',pull:'Tractions lestées',squat:'Squat talons surélevés',ohp:'Développé militaire',dl:'Soulevé de terre'};
-const SHORT={bench:'couché',pull:'tractions',squat:'squat',ohp:'militaire',dl:'soulevé',dips:'dips'};
-const DIPS=[0,2.5,5,7.5,10];
-const ROT=[
- {main:[['pull','h'],['bench','v']],tri:1,bi:1},
- {main:[['squat','h'],['pull','v']],tri:0,bi:1},
- {main:[['ohp','h'],['squat','v']],tri:1,bi:0},
- {main:[['dl','h'],['ohp','v']],tri:1,bi:1},
- {main:[['bench','h']],dips:1,tri:0,bi:0}
-];
-const isBWPhase=()=>true;
-const NAMES_BW={push:'Pompes',pull:'Tractions',squat:'Squat'};
-const SHORT_BW={push:'pompes',pull:'tractions',squat:'squat'};
-const LOAD_BW={
- push :['+10 kg (gilet)','bande légère (~15 kg)','bande moyenne (~20 kg)','bande moyenne (~20 kg)','bande 25-30 kg'],
- pull :['+10 kg (gilet)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)','+15 kg (gilet + haltère)'],
- squat:['+10 kg (gilet)','kettlebell 16 kg','kettlebell + gilet (~26 kg)','kettlebell + gilet (~26 kg)','kettlebell + gilet + bande légère']
-};
-const BACKOFF_REPS_BW={push:[10,12,14,16,18],pull:[5,6,7,8,9],squat:[12,14,17,20,22]};
-const SHOULDER_PRESS_REPS=[8,10,12,14,16];
-const LATERAL_RAISE_REPS=[12,14,16,18,20];
-const SWING_REPS=[15,18,20,22,25];
-const HYP_A=[
- {sets:2,reps:6,work:6,rec:30},
- {sets:3,reps:6,work:7,rec:27},
- {sets:3,reps:8,work:8,rec:24},
- {sets:1,reps:6,work:6,rec:30},
- {sets:3,reps:8,work:8,rec:24}
-];
-const HYP_B=[{sets:2,reps:6},{sets:2,reps:8},{sets:3,reps:8},{sets:1,reps:6},{sets:1,reps:6}];
-const HYP_CO2=['moitié de ton T1','moitié de ton T1','60 % de ton T1','60 % de ton T1','60 % de ton T1'];
-const HYP_CO2_TOURS=[2,2,2,1,1];
-const ROT_BW=[
- {main:[['push','h'],['squat','v']]},
- {main:[['pull','h'],['push','v']]},
- {main:[['squat','h'],['pull','v']]},
- {main:[['push','h'],['squat','v']]},
- {main:[['pull','h'],['push','v']]}
-];
-function liftSessionBW(pos,c,lite){
-  const r=ROT_BW[pos];
-  const items=[];
-  if(lite)items.push("~Cycle allégé : une série de moins par exercice, mêmes charges/reps");
-  items.push("~Échauffement 5 min : mobilité épaules et hanches, quelques répétitions faciles pour se mettre en route");
-  items.push("~Pompes, tractions et squat : la <b>1ère série</b> de chaque exercice est en <b>AMRAP</b> (max de reps, à froid) — c'est ton chiffre de référence, note-le. Les séries suivantes sont à un nombre fixe, sous-maximal : tu t'arrêtes avant l'échec, 1-2 reps en réserve.");
-  r.main.forEach(function(m){
-    const k=m[0],mode=m[1];
-    if(mode==='h'){
-      let sets=4;if(lite)sets-=1;
-      const load=LOAD_BW[k][c];
-      items.push('🏋️ '+NAMES_BW[k]+' <b>1 série AMRAP @ '+load+'</b> (à froid) + <b>'+(sets-1)+'×5 @ '+load+'</b> · lourd · repos 2-3 min');
-    }else{
-      let sets=3;if(lite)sets-=1;
-      const reps=BACKOFF_REPS_BW[k][c];
-      items.push('🏋️ '+NAMES_BW[k]+' <b>1 série AMRAP</b> (à froid) + <b>'+(sets-1)+'×'+reps+'</b>, poids du corps · léger · repos 90 s');
-    }
-  });
-  let sw=3;if(lite)sw-=1;
-  items.push('🏋️ Swings kettlebell 16 kg <b>'+sw+'×'+SWING_REPS[c]+'</b> · chaîne postérieure, hip-hinge · repos 60 s');
-  const armsDay=(pos===2);
-  if(armsDay){
-    items.push("💪 Extension triceps élastique — <b>série dégressive à l'échec</b> : bande forte → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
-    items.push("💪 Curl biceps kettlebell + élastique — <b>série dégressive à l'échec</b> : kettlebell 16 kg → échec → bande moyenne → échec → bande légère → échec, jusqu'à ne plus pouvoir");
-    const tours=HYP_CO2_TOURS[c];
-    items.push('🫁 Table CO2 · <b>'+tours+' tour'+(tours>1?'s':'')+' de 8 apnées</b>, après expiration normale, durée = '+HYP_CO2[c]+' · récup : 45, 40, 35, 30, 25, 20, 15, 15 s');
-  }else{
-    let ss=3;if(lite)ss-=1;
-    items.push('🏋️ Développé kettlebell 16 kg, bras alterné <b>'+ss+'×'+SHOULDER_PRESS_REPS[c]+'</b> · repos 90 s');
-    items.push('🏋️ Élévations latérales élastique <b>'+ss+'×'+LATERAL_RAISE_REPS[c]+'</b> · repos 60 s');
-  }
-  if(pos===0||pos===3){
-    const h=HYP_A[c],mv=pos===0?'Pompes en apnée':'Burpees sans saut en apnée';
-    if(pos===0&&c===0)items.push("~Test hypoxie (optionnel) : T1 (CO2, secondes avant la première envie nette de respirer) et T2 (max de pompes propres sur une apnée). Note tes résultats pour comparer au cycle 5.");
-    items.push('🫁 Finisher apnée : '+mv+' <b>'+h.sets+'×'+h.reps+'</b> · '+h.work+' s d\'effort, '+h.rec+' s de récup entre les séries, apnée poumons à moitié vides');
-    if(pos===0&&c===4)items.push("~Retest hypoxie : refais T1 et T2 dans les mêmes conditions qu'au cycle 1, et compare.");
-  }
-  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT_BW[r.main[0][0]]+' + '+SHORT_BW[r.main[1][0]]+(armsDay?' + bras':' + épaules'),p:'force',i:items};
+const CH_YEAR=2027;
+function challengeDayFor(d){
+  const start=new Date(CH_YEAR,0,1);
+  const midday=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const diff=Math.round((midday-start)/86400000)+1;
+  if(diff<1)return{state:'before',day:0};
+  if(diff>365)return{state:'after',day:365};
+  return{state:'during',day:diff};
 }
-function liftSession(pos,c,lite){
-  const r=ROT[pos];
-  const items=[];
-  if(lite)items.push("~Cycle allégé : une série de moins par exercice, mêmes charges");
-  items.push("~Échauffement 5 min : rotation externe élastique + Y-T-W, puis montées en charge");
-  r.main.forEach(function(m){
-    const k=m[0],mode=m[1],ld=LOADS[k][mode][c];
-    let sets=mode==='h'?(k==='dl'?3:4):3;
-    const reps=mode==='h'?5:(k==='dl'?6:8);
-    if(lite)sets-=1;
-    const load=k==='pull'?'+'+nf(ld)+' kg':nf(ld)+' kg';
-    items.push('🏋️ '+NAMES[k]+' <b>'+sets+'×'+reps+' @ '+load+'</b> · '+(mode==='h'?'lourd · repos 2-3 min':'léger · repos 90 s'));
-  });
-  if(r.dips){
-    const ds=lite?2:3,dl=DIPS[c];
-    items.push('🏋️ Dips <b>'+ds+'×8 @ '+(dl?'+'+nf(dl)+' kg':'poids du corps')+'</b> · léger · repos 90 s · buste légèrement penché, descente contrôlée, amplitude sans douleur à l’épaule');
-  }
-  if(r.tri)items.push("💪 Extension triceps poulie (corde) — <b>série dégressive à l'échec</b> : tu charges, tu vas à l'échec, tu baisses la charge, tu repars à l'échec, et tu recommences jusqu'à ne plus pouvoir bouger la barre");
-  if(r.bi)items.push("💪 Curl biceps marteau poulie basse (corde) — <b>série dégressive à l'échec</b> : même principe, tu baisses la charge à chaque échec jusqu'au bout");
-  return {k:'lift',t:'Séance '+(pos+1)+' — '+SHORT[r.main[0][0]]+' + '+(r.main[1]?SHORT[r.main[1][0]]:'dips'),p:'force',i:items};
+const challengeDay=()=>challengeDayFor(new Date());
+function defiLineFor(ch){
+  if(ch.state==='before')return "~Défi 365 pompes : pas encore commencé, ça démarre le 1er janvier "+CH_YEAR+".";
+  if(ch.state==='after')return "~Défi 365 pompes : terminé, 365/365 🎉";
+  return '🎥 <b>Défi 365 jours</b> — jour '+ch.day+'/365 : <b>'+ch.day+' pompes</b> aujourd\'hui, en autant de séries que nécessaire. Filme-toi et envoie la preuve à ton pote.';
 }
-function runSessions(c,bw){
-  const test=(c===4);
-  const coteItems=test
-    ?["~Échauffement 15 min facile + 4 lignes droites","🏁 <b>TEST 5 km chrono</b> · à fond, allure régulière · note ton temps","~5-10 min retour au calme"]
-    :["~15 min facile + gammes","🏃 <b>"+COTE[c]+"</b> sur ta côte (~100 m), vif à la montée · récup en descente en trottinant","~5-10 min retour au calme"];
-  const run1Items=["🏃 <b>"+EF[c]+"</b> à allure facile · tu peux tenir une conversation","~Si le souffle monte, tu ralentis"];
-  if(bw){
-    const h=HYP_B[c];
-    run1Items.push('🫁 Finisher apnée : sprints en apnée <b>'+h.sets+'×'+h.reps+'</b> · 6 s de sprint, 24 s de récup en marchant, apnée poumons à moitié vides');
-  }
+function dayItemsFor(day,ch){
   return [
-    {k:'run',t:'Run 1 — Endurance fondamentale'+(bw?' + apnée':''),p:'base aérobie',i:run1Items},
-    {k:'run',t:'Run 2 — '+(test?'TEST 5 km chrono':'Fractionné côte'),p:test?'test':'côte',i:coteItems},
-    {k:'run',t:'Run 3 — Fartlek',p:'fartlek',i:["~15 min facile pour se mettre en jambes","🏃 <b>"+FARTLEK[c]+"</b>","~5-10 min retour au calme"]}
+    day.cardio,
+    "~Dès que t'as fini, tu enchaînes direct avec la force — pas de pause.",
+    "~Pompes, tractions, squat : <b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre — objectif, le faire progresser) + des séries fixes sous-maximales (1-2 reps en réserve), pour ne pas cramer la série suivante.",
+    '🏋️ Pompes <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×8 @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    '🏋️ Tractions <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×5 @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    '🏋️ Squat <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×15 @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    defiLineFor(ch)
+  ];
+}
+function shoulderItems(){
+  return [
+    '🏋️ Développé kettlebell 16 kg, bras alterné <b>3×10</b> · repos 90 s',
+    '🏋️ Élévations latérales élastique <b>3×15</b> · repos 60 s'
   ];
 }
 function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
@@ -721,40 +580,35 @@ function addSession(sec,s,id){
     '<textarea class="loginp notes" rows="2" placeholder="Notes libres : ce que j\'ai fait, mes ressentis…" data-log="'+nk+'">'+esc(store.mem[nk]||'')+'</textarea></div>';
   card.appendChild(sess);sec.appendChild(card);
 }
-function renderCycle(cy,ci){
-  const sec=document.getElementById('sec-'+cy.id);sec.style.setProperty('--accent',cy.accent);
-  const head=el('div','sechead');head.appendChild(el('h2',null,'Cycle '+(ci+1)));head.appendChild(el('span','tag','5 séances de force · 3 séances de course'));sec.appendChild(head);
-  const bar=el('div','accentbar');bar.style.background=cy.accent;sec.appendChild(bar);
-  sec.appendChild(el('p','secfocus',cy.focus));
-  const prog=el('div','prog');prog.innerHTML='<div class="bar"><div class="fill" style="background:'+cy.accent+'"></div></div><div class="num"></div>';sec.appendChild(prog);
-  sec.appendChild(el('div','grp','Force · 5 séances'));
-  const bw=isBWPhase();
-  for(let pos=0;pos<5;pos++){
-    const sess=bw?liftSessionBW(pos,ci,!!cy.lite):liftSession(pos,ci,!!cy.lite);
-    addSession(sec,sess,(bw?'bw-':'')+cy.id+'-f'+(pos+1));
-  }
-  sec.appendChild(el('div','grp','Course · 3 séances'));
-  runSessions(ci,bw).forEach(function(s,j){addSession(sec,s,cy.id+'-r'+(j+1));});
-  if(ci<CYCLES.length-1){
-    const nb=el('button','nextc','Cycle suivant →');nb.dataset.next=CYCLES[ci+1].id;sec.appendChild(nb);
-  }else{
-    sec.appendChild(el('div','lastc','Dernier cycle. Ton chrono du test 5 km sert de point de départ pour la suite.'));
-  }
-  updateProg(cy.id,cy.accent);
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-function updateProg(cid,accent){
-  const sec=document.getElementById('sec-'+cid);
-  const total=sec.querySelectorAll('.chk').length,done=sec.querySelectorAll('.chk.done').length;
-  const pct=total?Math.round(done/total*100):0;
-  const fill=sec.querySelector('.fill');fill.style.width=pct+'%';fill.style.background=accent;
-  sec.querySelector('.prog .num').textContent=(total&&done===total)?'Cycle terminé ✓':done+' / '+total+' séances';
+function recordHistory(dateKey){
+  let h=[];
+  try{h=JSON.parse(store.mem['history']||'[]');}catch(e){h=[];}
+  if(h.indexOf(dateKey)===-1){h.push(dateKey);store.mem['history']=JSON.stringify(h);store.save();}
+}
+function renderDay(day){
+  const sec=document.getElementById('sec-'+day.id);
+  sec.innerHTML='';
+  sec.style.setProperty('--accent',day.accent);
+  const head=el('div','sechead');head.appendChild(el('h2',null,day.title));head.appendChild(el('span','tag',day.tag));sec.appendChild(head);
+  const bar=el('div','accentbar');bar.style.background=day.accent;sec.appendChild(bar);
+  sec.appendChild(el('p','secfocus',day.focus));
+  const dateKey=todayKey();
+  recordHistory(dateKey);
+  const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,challengeDay())};
+  addSession(sec,sess,day.id+'-'+dateKey);
+  sec.appendChild(el('div','grp','🔸 Option si t\'as le temps — Épaules'));
+  const optSess={k:'lift',t:'Épaules (option)',p:'bonus',i:shoulderItems()};
+  addSession(sec,optSess,'opt-'+day.id+'-'+dateKey);
 }
 function toggle(chk){
   const id=chk.dataset.id;const now=!chk.classList.contains('done');
   chk.classList.toggle('done',now);chk.setAttribute('aria-checked',now);chk.nextElementSibling.classList.toggle('done',now);
   if(now)store.mem[id]=1;else delete store.mem[id];
   store.save();
-  const cid=id.split('-')[0];const cy=CYCLES.find(c=>c.id===cid);updateProg(cid,cy.accent);
 }
 function showTab(key){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.sec===key));
@@ -774,20 +628,33 @@ function fmtSession(s,id){
   if(nk)out.push('   Notes libres : '+nk);
   return out.join('\n');
 }
+function hasLoggedData(id){
+  if(store.mem[id]||store.mem['N:'+id])return true;
+  return Object.keys(store.mem).some(function(k){return k.indexOf('L:'+id+'-')===0;});
+}
 function exportData(){
   const lines=['Export Programme Prime — '+new Date().toLocaleDateString('fr-FR'),''];
-  const bw=isBWPhase();
-  CYCLES.forEach(function(cy,ci){
-    lines.push('=== Cycle '+(ci+1)+' ===');
-    for(let pos=0;pos<5;pos++){
-      const id=(bw?'bw-':'')+cy.id+'-f'+(pos+1);
-      const sess=bw?liftSessionBW(pos,ci,!!cy.lite):liftSession(pos,ci,!!cy.lite);
-      lines.push(fmtSession(sess,id));
-    }
-    runSessions(ci,bw).forEach(function(s,j){
-      lines.push(fmtSession(s,cy.id+'-r'+(j+1)));
+  let hist=[];
+  try{hist=JSON.parse(store.mem['history']||'[]');}catch(e){hist=[];}
+  hist.sort();
+  hist.forEach(function(dateKey){
+    const d=new Date(dateKey+'T00:00:00');
+    const ch=challengeDayFor(d);
+    DAYS.forEach(function(day){
+      const id=day.id+'-'+dateKey;
+      const optId='opt-'+day.id+'-'+dateKey;
+      if(!hasLoggedData(id)&&!hasLoggedData(optId))return;
+      lines.push('=== '+dateKey+' — '+day.title+' ===');
+      if(hasLoggedData(id)){
+        const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,ch)};
+        lines.push(fmtSession(sess,id));
+      }
+      if(hasLoggedData(optId)){
+        const optSess={k:'lift',t:'Épaules (option)',p:'bonus',i:shoulderItems()};
+        lines.push(fmtSession(optSess,optId));
+      }
+      lines.push('');
     });
-    lines.push('');
   });
   return lines.join('\n');
 }
@@ -811,27 +678,33 @@ document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.cl
 document.querySelector('main').addEventListener('click',e=>{
   if(e.target.closest('#bep-module,#gat2-module'))return;
   const c=e.target.closest('.chk');if(c){toggle(c);return;}
-  const nb=e.target.closest('.nextc');if(nb)showTab(nb.dataset.next);
 });
 document.querySelector('main').addEventListener('keydown',e=>{
   if(e.target.closest('#bep-module,#gat2-module'))return;
   if(e.key===' '||e.key==='Enter'){const c=e.target.closest('.chk');if(c){e.preventDefault();toggle(c);}}
 });
 document.querySelector('main').addEventListener('input',e=>{const inp=e.target.closest('.loginp');if(!inp)return;const k=inp.dataset.log,v=inp.value.trim();if(v)store.mem[k]=inp.value;else delete store.mem[k];store.save();});
-function initPhaseUI(){
-  const bw=isBWPhase();
-  document.getElementById('forceTileText').textContent=bw?'pompes · tractions · squat':'couché · tractions · squat · militaire · soulevé';
-  document.getElementById('forceDescBarbell').style.display=bw?'none':'';
-  document.getElementById('forceDescBW').style.display=bw?'':'none';
-  document.getElementById('forceDescAccessories').style.display=bw?'none':'';
-  document.getElementById('progressionBarbell').style.display=bw?'none':'';
-  document.getElementById('progressionBW').style.display=bw?'':'none';
-  const banner=document.getElementById('phaseBanner');
-  banner.innerHTML='<h4><span class="dot"></span>🔥 Phase callisthénie</h4><p style="color:#CBD5DD;font-size:14px">Tout se fait à la maison avec pompes, tractions, squat, gilet lesté, haltères, élastiques et kettlebell. Sur ces 3 mouvements, seule la <b>1ère série</b> est en <b>AMRAP</b> (max de reps, à froid) — note ton chiffre, c\'est lui qui progresse d\'un cycle à l\'autre. Les séries suivantes restent à un nombre fixe, sous-maximal, pour ne pas cumuler la fatigue. Le reste garde son format : <b>grosse dominance épaules</b> (développé kettlebell + élévations latérales, séances 1, 2, 4, 5 ; la séance 3 enchaîne un dégressif bras à la place, pour souffler) et <b>hypoxie</b> intégrée directement aux séances (finisher apnée en 1 et 4, table CO2 en 3, sprints en apnée en fin de Run 1). Cycles, course, cycle allégé, test 5 km — ne changent pas non plus.</p>';
+function initDefiUI(){
+  const ch=challengeDay();
+  const tile=document.getElementById('defiTileText');
+  const card=document.getElementById('defiCardText');
+  let tileTxt,cardTxt;
+  if(ch.state==='before'){
+    tileTxt='pas commencé';
+    cardTxt="Ça démarre le 1er janvier "+CH_YEAR+" : jour 1 → 1 pompe, jour 2 → 2 pompes… jour 365 → 365 pompes, jusqu'au 31 décembre. Filmé chaque jour, envoyé à ton pote — celui qui perd paie le resto.";
+  }else if(ch.state==='after'){
+    tileTxt='terminé 🎉';
+    cardTxt="Défi terminé : 365/365 jours. Bravo, t'as tenu toute l'année.";
+  }else{
+    tileTxt='jour '+ch.day+'/365';
+    cardTxt='Aujourd\'hui, jour '+ch.day+'/365 : <b>'+ch.day+' pompes</b>, en autant de séries que nécessaire. Filmé, envoyé à ton pote — celui qui perd paie le resto.';
+  }
+  if(tile)tile.textContent=tileTxt;
+  if(card)card.innerHTML=cardTxt;
 }
-initPhaseUI();
 store.load();
-CYCLES.forEach(renderCycle);
+DAYS.forEach(renderDay);
+initDefiUI();
 function syncBepTabsTop(){
   const navEl=document.querySelector('nav'),bepTabs=document.querySelector('#bep-module .tabs');
   if(navEl&&bepTabs)bepTabs.style.top=navEl.offsetHeight+'px';
