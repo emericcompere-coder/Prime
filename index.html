@@ -249,9 +249,9 @@
   <header>
     <div class="eyebrow">rotation 3 jours · gilet lesté</div>
     <h1>Programme <span class="thin">Prime</span></h1>
-    <p class="sub">Un cycle de 3 jours qui tourne en boucle : marche, course, côte — à chaque fois tu enchaînes direct avec pompes, tractions, squat. Le but final : chaîner le plus de répétitions possible, le plus facilement possible.</p>
+    <p class="sub">Un cycle de 3 jours qui tourne en boucle : marche, course, côte — à chaque fois tu enchaînes direct avec pompes, tractions, squat. Tu coches la séance, tu passes direct à la suivante, et la difficulté grimpe toute seule au fil des rotations. Le but final : chaîner le plus de répétitions possible, le plus facilement possible.</p>
     <div class="band">
-      <div class="seg" style="--sc:var(--c1)"><div class="cn">Rotation</div><div class="ct">3 jours</div><div class="cr">marche · course · côte</div><div class="cd">+ pompes · tractions · squat à chaque fois</div></div>
+      <div class="seg" style="--sc:var(--c1)"><div class="cn">Prochaine séance</div><div class="ct" id="nextDayTitle">—</div><div class="cr" id="nextDaySub">—</div><div class="cd">la difficulté grimpe toute seule</div></div>
       <div class="seg" style="--sc:var(--c2)"><div class="cn">Défi</div><div class="ct">365 jours</div><div class="cr" id="defiTileText">—</div><div class="cd" id="defiTileSub">1 pompe de plus chaque jour, du 1ᵉʳ janvier au 31 décembre</div></div>
       <div class="seg" style="--sc:var(--c3)"><div class="cn">Objectif</div><div class="ct">Répétitions</div><div class="cr">le plus de reps, le plus facilement</div><div class="cd">tout au gilet lesté (10 kg)</div></div>
     </div>
@@ -271,9 +271,7 @@
 </div>
 <nav><div class="navin" id="tabs">
   <button class="tab on" data-sec="over">Vue d'ensemble</button>
-  <button class="tab" data-sec="j1" data-b="c1">Jour 1 · marche</button>
-  <button class="tab" data-sec="j2" data-b="c2">Jour 2 · course</button>
-  <button class="tab" data-sec="j3" data-b="c3">Jour 3 · côte</button>
+  <button class="tab" data-sec="seance" data-b="c1">Séance</button>
   <button class="tab" data-sec="gat2">GAT 2</button>
   <button class="tab" data-sec="bienetre">Souffle & Mobilité</button>
 </div></nav>
@@ -286,13 +284,14 @@
         <li><b>Jour 1 — Marche</b> (30 min mini) <b>+ pompes/tractions/squat</b>.</li>
         <li><b>Jour 2 — Course</b> endurance fondamentale <b>+ pompes/tractions/squat</b>.</li>
         <li><b>Jour 3 — Côte</b> au gilet lesté <b>+ pompes/tractions/squat</b>.</li>
-        <li>Tu enchaînes direct la force en rentrant de marche/course/côte. Puis tu recommences au jour 1.</li>
+        <li>Tu enchaînes direct la force en rentrant de marche/course/côte. Tu coches la séance → <b>le programme passe tout seul à la séance suivante</b>, dans l'ordre jour 1 → 2 → 3 → 1…</li>
         <li><b>45 min à 1 h</b> par séance, 5h-6h du matin. Priorité absolue : pompes, tractions, squat. Les épaules sont en option en dessous, si le temps le permet.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Pompes · tractions · squat, à chaque séance</h4><ul>
         <li>Tout au <b>gilet lesté (10 kg)</b>, les 3 mouvements, tous les jours.</li>
-        <li><b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre) + des séries fixes sous-maximales (1-2 reps en réserve), pour ne pas cramer la série suivante.</li>
-        <li><b>Objectif final :</b> faire grimper ce chiffre AMRAP au fil des semaines, pour pouvoir un jour enchaîner un max de répétitions avec le plus de facilité possible — peu importe l'événement.</li>
+        <li><b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre) + des séries fixes sous-maximales.</li>
+        <li><b>La difficulté grimpe toute seule :</b> les séries fixes gagnent <b>+1 rep tous les 2 tours complets du cycle</b> (environ toutes les 2 semaines) — pas besoin d'y penser, ça progresse automatiquement.</li>
+        <li><b>Objectif final :</b> faire grimper ton chiffre AMRAP au fil des semaines, pour pouvoir un jour enchaîner un max de répétitions avec le plus de facilité possible — peu importe l'événement.</li>
         <li>Physique visé : harmonieux, mais puissant ET endurant.</li>
       </ul></div>
       <div class="card whytours" id="defiCard"><h4><span class="dot"></span>🎥 Défi 365 pompes</h4><p style="color:#CBD5DD;font-size:14px" id="defiCardText"></p></div>
@@ -313,9 +312,7 @@
       </ul></div>
     </div>
   </section>
-  <section id="sec-j1"></section>
-  <section id="sec-j2"></section>
-  <section id="sec-j3"></section>
+  <section id="sec-seance"></section>
   <section id="sec-gat2">
 <div id="gat2-module">
   <h2>Gant d'Argent Technique 2</h2>
@@ -547,14 +544,20 @@ function defiLineFor(ch){
   if(ch.state==='after')return "~Défi 365 pompes : terminé, 365/365 🎉";
   return '🎥 <b>Défi 365 jours</b> — jour '+ch.day+'/365 : <b>'+ch.day+' pompes</b> aujourd\'hui, en autant de séries que nécessaire. Filme-toi et envoie la preuve à ton pote.';
 }
-function dayItemsFor(day,ch){
+const BACKOFF_BASE={push:8,pull:5,squat:15};
+const BACKOFF_STEP_EVERY=6;
+function backoffReps(k,sessionIdx){
+  return BACKOFF_BASE[k]+Math.floor(sessionIdx/BACKOFF_STEP_EVERY);
+}
+function dayItemsFor(day,ch,sessionIdx){
+  const b=k=>backoffReps(k,sessionIdx);
   return [
     day.cardio,
     "~Dès que t'as fini, tu enchaînes direct avec la force — pas de pause.",
-    "~Pompes, tractions, squat : <b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre — objectif, le faire progresser) + des séries fixes sous-maximales (1-2 reps en réserve), pour ne pas cramer la série suivante.",
-    '🏋️ Pompes <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×8 @ +10 kg (gilet)</b> · repos 90 s-2 min',
-    '🏋️ Tractions <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×5 @ +10 kg (gilet)</b> · repos 90 s-2 min',
-    '🏋️ Squat <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×15 @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    "~Pompes, tractions, squat : <b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre — objectif, le faire progresser) + des séries fixes sous-maximales, qui montent un peu toutes les 2 rotations.",
+    '🏋️ Pompes <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×'+b('push')+' @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    '🏋️ Tractions <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×'+b('pull')+' @ +10 kg (gilet)</b> · repos 90 s-2 min',
+    '🏋️ Squat <b>1 série AMRAP @ +10 kg (gilet)</b> (à froid) + <b>3×'+b('squat')+' @ +10 kg (gilet)</b> · repos 90 s-2 min',
     defiLineFor(ch)
   ];
 }
@@ -584,28 +587,55 @@ function todayKey(){
   const d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-function recordHistory(dateKey){
-  let h=[];
-  try{h=JSON.parse(store.mem['history']||'[]');}catch(e){h=[];}
-  if(h.indexOf(dateKey)===-1){h.push(dateKey);store.mem['history']=JSON.stringify(h);store.save();}
-}
-function renderDay(day){
-  const sec=document.getElementById('sec-'+day.id);
+function sessionCount(){return Number(store.mem['sessionCount']||0);}
+function renderSession(){
+  const idx=sessionCount();
+  const day=DAYS[idx%3];
+  const rota=Math.floor(idx/3);
+  const sec=document.getElementById('sec-seance');
   sec.innerHTML='';
   sec.style.setProperty('--accent',day.accent);
-  const head=el('div','sechead');head.appendChild(el('h2',null,day.title));head.appendChild(el('span','tag',day.tag));sec.appendChild(head);
+  const head=el('div','sechead');head.appendChild(el('h2',null,day.title));head.appendChild(el('span','tag','séance '+(idx+1)+' · rotation '+(rota+1)));sec.appendChild(head);
   const bar=el('div','accentbar');bar.style.background=day.accent;sec.appendChild(bar);
   sec.appendChild(el('p','secfocus',day.focus));
-  const dateKey=todayKey();
-  recordHistory(dateKey);
-  const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,challengeDay())};
-  addSession(sec,sess,day.id+'-'+dateKey);
+  const next=DAYS[(idx+1)%3];
+  sec.appendChild(el('p','secfocus','Juste après : '+next.title.replace(/^Jour \d — /,'')));
+  const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,challengeDay(),idx)};
+  addSession(sec,sess,'s'+idx);
   sec.appendChild(el('div','grp','🔸 Option si t\'as le temps — Épaules'));
   const optSess={k:'lift',t:'Épaules (option)',p:'bonus',i:shoulderItems()};
-  addSession(sec,optSess,'opt-'+day.id+'-'+dateKey);
+  addSession(sec,optSess,'opt-s'+idx);
+  if(idx>0){
+    const undo=el('button','exportbtn','↩ Annuler la dernière séance cochée');
+    undo.style.marginTop='14px';
+    undo.addEventListener('click',()=>{
+      store.mem['sessionCount']=idx-1;
+      delete store.mem['date_s'+(idx-1)];
+      store.save();
+      renderSession();
+      initHeaderTile();
+    });
+    sec.appendChild(undo);
+  }
+}
+function initHeaderTile(){
+  const idx=sessionCount();
+  const day=DAYS[idx%3];
+  const t=document.getElementById('nextDayTitle'),s=document.getElementById('nextDaySub');
+  if(t)t.textContent=day.title.replace(/^Jour \d — /,'');
+  if(s)s.textContent='séance '+(idx+1)+' · rotation '+(Math.floor(idx/3)+1);
 }
 function toggle(chk){
   const id=chk.dataset.id;const now=!chk.classList.contains('done');
+  if(now&&id.indexOf('opt-')!==0){
+    store.mem[id]=1;
+    store.mem['date_'+id]=todayKey();
+    store.mem['sessionCount']=sessionCount()+1;
+    store.save();
+    renderSession();
+    initHeaderTile();
+    return;
+  }
   chk.classList.toggle('done',now);chk.setAttribute('aria-checked',now);chk.nextElementSibling.classList.toggle('done',now);
   if(now)store.mem[id]=1;else delete store.mem[id];
   store.save();
@@ -634,28 +664,21 @@ function hasLoggedData(id){
 }
 function exportData(){
   const lines=['Export Programme Prime — '+new Date().toLocaleDateString('fr-FR'),''];
-  let hist=[];
-  try{hist=JSON.parse(store.mem['history']||'[]');}catch(e){hist=[];}
-  hist.sort();
-  hist.forEach(function(dateKey){
-    const d=new Date(dateKey+'T00:00:00');
-    const ch=challengeDayFor(d);
-    DAYS.forEach(function(day){
-      const id=day.id+'-'+dateKey;
-      const optId='opt-'+day.id+'-'+dateKey;
-      if(!hasLoggedData(id)&&!hasLoggedData(optId))return;
-      lines.push('=== '+dateKey+' — '+day.title+' ===');
-      if(hasLoggedData(id)){
-        const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,ch)};
-        lines.push(fmtSession(sess,id));
-      }
-      if(hasLoggedData(optId)){
-        const optSess={k:'lift',t:'Épaules (option)',p:'bonus',i:shoulderItems()};
-        lines.push(fmtSession(optSess,optId));
-      }
-      lines.push('');
-    });
-  });
+  const total=sessionCount();
+  for(let n=0;n<total;n++){
+    const day=DAYS[n%3];
+    const id='s'+n,optId='opt-s'+n;
+    const dateKey=store.mem['date_'+id];
+    const ch=dateKey?challengeDayFor(new Date(dateKey+'T00:00:00')):challengeDay();
+    lines.push('=== Séance '+(n+1)+(dateKey?' — '+dateKey:'')+' — '+day.title+' ===');
+    const sess={k:'lift',t:day.title,p:day.tag,i:dayItemsFor(day,ch,n)};
+    lines.push(fmtSession(sess,id));
+    if(hasLoggedData(optId)){
+      const optSess={k:'lift',t:'Épaules (option)',p:'bonus',i:shoulderItems()};
+      lines.push(fmtSession(optSess,optId));
+    }
+    lines.push('');
+  }
   return lines.join('\n');
 }
 document.getElementById('exportBtn').addEventListener('click',()=>{
@@ -703,7 +726,8 @@ function initDefiUI(){
   if(card)card.innerHTML=cardTxt;
 }
 store.load();
-DAYS.forEach(renderDay);
+renderSession();
+initHeaderTile();
 initDefiUI();
 function syncBepTabsTop(){
   const navEl=document.querySelector('nav'),bepTabs=document.querySelector('#bep-module .tabs');
