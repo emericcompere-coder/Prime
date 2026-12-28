@@ -298,9 +298,10 @@
         <li><b>Pompes et tractions :</b> au <b>poids du corps</b> — c'est exactement la condition du test visé (100 et 20 sans charge), donc on s'entraîne dans les mêmes conditions.</li>
         <li><b>Squat :</b> toujours avec le <b>gilet lesté (10 kg)</b>, comme le test visé.</li>
         <li><b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre — c'est ton vrai test, répété à chaque séance) + des séries fixes sous-maximales qui montent tout seules au fil de l'année pour construire le volume.</li>
+        <li><b>Pompes — ça s'adapte au défi 365 :</b> les séries fixes de pompes diminuent puis disparaissent à mesure que le défi grossit (3 séries sous 50 pompes/jour, 2 entre 50 et 150, 0 au-delà — le défi fournit déjà largement le volume). Seule l'AMRAP reste, comme test.</li>
         <li>Physique visé : harmonieux, mais puissant ET endurant.</li>
       </ul></div>
-      <div class="card whytours" id="defiCard"><h4><span class="dot"></span>🎥 Défi 365 pompes</h4><p style="color:#CBD5DD;font-size:14px" id="defiCardText"></p></div>
+      <div class="card whytours" id="defiCard"><h4><span class="dot"></span>🎥 Défi 365 pompes</h4><p style="color:#CBD5DD;font-size:14px" id="defiCardText"></p><p style="color:#CBD5DD;font-size:14px;margin-top:8px">Il s'applique <b>tous les jours de l'année, y compris le jour détente</b> — c'est un engagement calendaire envers ton pote, indépendant du programme. Le programme en tient compte : il allège puis retire les séries fixes de pompes à mesure que le défi prend le relais sur le volume.</p></div>
       <div class="card"><h4><span class="dot"></span>Marche · course · côte</h4><ul>
         <li><b>Marche :</b> allure tranquille, 30 min minimum. Ça défoule la tête, ça brûle des calories, zéro impact.</li>
         <li><b>Course :</b> évolue par étapes sur l'année — base facile, puis seuil, puis fractionné à l'allure cible (sous 4 min/km) — pour t'amener au 5 km sous 20 min. Un <b>test chrono</b> tous les 7 cycles (~tous les 3 mois) pour vérifier où tu en es.</li>
@@ -556,11 +557,13 @@ function run2Cardio(cycleNum,posInCycle){
   if(isTestCycle(cycleNum)&&posInCycle===10)return "🏁 <b>TEST 5 km chrono</b> · à fond, allure la plus régulière possible · note ton temps (objectif fin 2027 : sous 20 min)";
   return RUN_STAGES[runStage(cycleNum)];
 }
-function stretchItemsFor(){
+function stretchItemsFor(ch){
   return [
     "~20 à 30 min d'étirements et de mobilité générale — épaules, hanches, chevilles.",
     "🧘 Séance étirements/mobilité — voir l'onglet <b>Souffle & Mobilité</b> pour le détail (étirements, respiration).",
-    "~Si t'as un créneau en plus : technique du <b>Gant d'Argent 2</b> (onglet GAT 2) — séries, test blanc, ou juste du shadow."
+    "~Si t'as un créneau en plus : technique du <b>Gant d'Argent 2</b> (onglet GAT 2) — séries, test blanc, ou juste du shadow.",
+    "~Le défi 365 pompes ne s'arrête jamais, même le jour détente : il est calé sur le calendrier, pas sur ton programme.",
+    defiLineFor(ch)
   ];
 }
 const CH_YEAR=2027;
@@ -585,14 +588,24 @@ const BACKOFF_CAP={push:40,pull:12,squat:57};
 function backoffReps(k,trainIdx){
   return Math.min(BACKOFF_CAP[k],BACKOFF_BASE[k]+Math.floor(trainIdx/BACKOFF_STEP[k]));
 }
+function pushBackoffSets(ch){
+  if(ch.state!=='during')return 3;
+  if(ch.day<50)return 3;
+  if(ch.day<150)return 2;
+  return 0;
+}
 function dayItemsFor(day,ch,trainIdx,cycleNum,posInCycle){
   const b=k=>backoffReps(k,trainIdx);
   const cardio=day.id==='j2'?run2Cardio(cycleNum,posInCycle):day.cardio;
+  const pushSets=pushBackoffSets(ch);
+  const pushLine=pushSets>0
+    ?'🏋️ Pompes <b>1 série AMRAP @ '+LOAD_TXT.push+'</b> (à froid) + <b>'+pushSets+'×'+b('push')+' @ '+LOAD_TXT.push+'</b> · repos 90 s-2 min'
+    :'🏋️ Pompes <b>1 série AMRAP @ '+LOAD_TXT.push+'</b> (à froid) — pas de séries fixes en plus : le défi 365 ('+ch.day+' pompes aujourd\'hui) fournit déjà largement le volume';
   return [
     cardio,
     "~Dès que t'as fini, tu enchaînes direct avec la force — pas de pause.",
     "~Pompes, tractions, squat : <b>1 série AMRAP à froid</b> par exercice (max de reps, tu notes ton chiffre) + des séries fixes sous-maximales qui montent au fil de l'année. Objectif 31/12/2027 : 100 pompes, 20 tractions et 100 squats (gilet 10 kg) enchaînés sans t'arrêter, et le 5 km sous 20 min.",
-    '🏋️ Pompes <b>1 série AMRAP @ '+LOAD_TXT.push+'</b> (à froid) + <b>3×'+b('push')+' @ '+LOAD_TXT.push+'</b> · repos 90 s-2 min',
+    pushLine,
     '🏋️ Tractions <b>1 série AMRAP @ '+LOAD_TXT.pull+'</b> (à froid) + <b>3×'+b('pull')+' @ '+LOAD_TXT.pull+'</b> · repos 90 s-2 min',
     '🏋️ Squat <b>1 série AMRAP @ '+LOAD_TXT.squat+'</b> (à froid) + <b>3×'+b('squat')+' @ '+LOAD_TXT.squat+'</b> · repos 90 s-2 min',
     defiLineFor(ch)
@@ -637,7 +650,7 @@ function renderSession(){
     const bar=el('div','accentbar');bar.style.background=day.accent;sec.appendChild(bar);
     sec.appendChild(el('p','secfocus',day.focus));
     sec.appendChild(el('p','secfocus','Juste après : '+DAYS[0].title.replace(/^Jour \d — /,'')+' (cycle '+(info.cycleNum+1)+')'));
-    const sess={k:'run',t:day.title,p:day.tag,i:stretchItemsFor()};
+    const sess={k:'run',t:day.title,p:day.tag,i:stretchItemsFor(challengeDay())};
     addSession(sec,sess,'s'+idx);
   }else{
     const day=DAYS[info.posInCycle%3];
@@ -727,7 +740,7 @@ function exportData(){
     const ch=dateKey?challengeDayFor(new Date(dateKey+'T00:00:00')):challengeDay();
     if(info.isStretch){
       lines.push('=== Séance '+(n+1)+(dateKey?' — '+dateKey:'')+' — '+STRETCH_DAY.title+' ===');
-      const sess={k:'run',t:STRETCH_DAY.title,p:STRETCH_DAY.tag,i:stretchItemsFor()};
+      const sess={k:'run',t:STRETCH_DAY.title,p:STRETCH_DAY.tag,i:stretchItemsFor(ch)};
       lines.push(fmtSession(sess,id));
     }else{
       const day=DAYS[info.posInCycle%3];
