@@ -298,12 +298,10 @@
         <li>Si tu modifies une série dans l'onglet GAT 2, le round correspondant se met à jour ici aussi.</li>
       </ul></div>
       <div class="card"><h4><span class="dot"></span>Le circuit de renfort entre les rounds</h4><ul>
-        <li><b>Atelier A (pieds)</b> — entre les rounds : <b>pompes</b>.</li>
-        <li><b>Atelier B (poings)</b> — entre les rounds : <b>tractions</b>.</li>
-        <li><b>Atelier C (pieds-poings-pieds)</b> — entre les rounds : <b>squats à la kettlebell 16 kg</b>.</li>
-        <li><b>Atelier D (poings-pieds-poings)</b> — entre les rounds : <b>abdos</b> — 10 sit-ups V, puis gainage hollow (position banane) jusqu'à la fin de la minute.</li>
-        <li>Chaque jour, 3 de ces 4 blocs (celui qui manque tourne) — donc un des 4 exercices de renfort saute aussi, à tour de rôle.</li>
-        <li><b>Progression libre :</b> c'est toi qui ajoutes du poids (gilet, haltère) au fil de l'année sur pompes/tractions/squats/abdos, dès que ça devient trop facile. Pas de nombre imposé par l'appli cette fois.</li>
+        <li>3 exercices, pas plus : <b>pompes, tractions, squat à la kettlebell 16 kg</b>.</li>
+        <li>Ils s'enchaînent sur les 3 ateliers présents ce jour-là (celui qui manque tourne) — un exercice par bloc de 5 rounds.</li>
+        <li>Pas d'abdos dans cette version : la priorité va aux 3 mouvements principaux.</li>
+        <li><b>Progression libre :</b> c'est toi qui ajoutes du poids (gilet, haltère) au fil de l'année sur pompes/tractions/squat, dès que ça devient trop facile. Pas de nombre imposé par l'appli cette fois.</li>
       </ul></div>
       <div class="card whytours" id="defiCard"><h4><span class="dot"></span>🎥 Défi 365 pompes</h4><p style="color:#CBD5DD;font-size:14px" id="defiCardText"></p><p style="color:#CBD5DD;font-size:14px;margin-top:8px">Il continue en parallèle, tous les jours de l'année sans exception — c'est un engagement calendaire envers ton pote, indépendant du programme GAT2.</p></div>
       <div class="card"><h4><span class="dot"></span>Fartlek · côte chargée</h4><ul>
@@ -539,11 +537,11 @@ function seededShuffle(arr,seed){
   }
   return a;
 }
-const G2_BLOCKS=[
- {k:'A',exo:'Pompes',note:"charge libre : ajoute du poids (gilet) quand tu veux"},
- {k:'B',exo:'Tractions',note:"charge libre : ajoute du poids (gilet/haltère) quand tu veux"},
- {k:'C',exo:'Squat kettlebell 16 kg',note:"monte en charge quand tu veux"},
- {k:'D',exo:'Abdos',note:"10 sit-ups V, puis gainage hollow (position banane) jusqu'à la fin de la minute"}
+const G2_ATELIER_KEYS=['A','B','C','D'];
+const G2_EXERCISES=[
+ {exo:'Pompes',note:"charge libre : ajoute du poids (gilet) quand tu veux"},
+ {exo:'Tractions',note:"charge libre : ajoute du poids (gilet/haltère) quand tu veux"},
+ {exo:'Squat kettlebell 16 kg',note:"monte en charge quand tu veux"}
 ];
 function dayOfYearNum(d){
   const start=new Date(d.getFullYear(),0,1);
@@ -552,17 +550,18 @@ function dayOfYearNum(d){
 function gat2Items(dateKey,ch,dateObj){
   const ser=getG2Series();
   const seed=dateSeed(dateKey);
-  const skipIdx=dayOfYearNum(dateObj)%G2_BLOCKS.length;
-  const blocks=G2_BLOCKS.filter(function(b,i){return i!==skipIdx;});
-  const skipped=G2_BLOCKS[skipIdx];
+  const skipIdx=dayOfYearNum(dateObj)%G2_ATELIER_KEYS.length;
+  const ateliers=G2_ATELIER_KEYS.filter(function(k,i){return i!==skipIdx;});
+  const skipped=G2_ATELIER_KEYS[skipIdx];
   const items=[];
-  items.push("~15 rounds de shadow de 2 min dédiés au Gant d'Argent 2ᵉ degré, un round par série. Entre chaque round, circuit de renfort par bloc de 5 rounds — l'ordre des séries change chaque jour, et l'atelier écarté aujourd'hui (<b>"+skipped.k+" — "+G2_ATELIERS[skipped.k]+"</b>) tourne d'un jour à l'autre, pour que tout reste couvert sur la semaine.");
+  items.push("~15 rounds de shadow de 2 min dédiés au Gant d'Argent 2ᵉ degré, un round par série. Entre chaque round, circuit de renfort (pompes, tractions, squat kettlebell) — l'ordre des séries change chaque jour, et l'atelier écarté aujourd'hui (<b>"+skipped+" — "+G2_ATELIERS[skipped]+"</b>) tourne d'un jour à l'autre, pour que tout reste couvert sur la semaine.");
   let roundNum=1;
-  blocks.forEach(function(blk,bi){
+  ateliers.forEach(function(k,bi){
+    const exo=G2_EXERCISES[bi];
     const order=seededShuffle([0,1,2,3,4],seed+bi*7+1);
-    items.push("~<b>Rounds "+roundNum+"-"+(roundNum+4)+" — Atelier "+blk.k+" ("+G2_ATELIERS[blk.k]+")</b> · entre les rounds : "+blk.exo+" — "+blk.note);
+    items.push("~<b>Rounds "+roundNum+"-"+(roundNum+4)+" — Atelier "+k+" ("+G2_ATELIERS[k]+")</b> · entre les rounds : "+exo.exo+" — "+exo.note);
     order.forEach(function(i){
-      items.push('🥊 Round '+roundNum+' — <b>'+blk.k+(i+1)+'</b> : '+ser[blk.k][i]);
+      items.push('🥊 Round '+roundNum+' — <b>'+k+(i+1)+'</b> : '+ser[k][i]);
       roundNum++;
     });
   });
